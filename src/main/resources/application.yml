@@ -1,0 +1,45 @@
+
+spring:
+  application:
+    name: bookingCar-backend
+
+  datasource:
+    url: jdbc:mysql://${DATABASE_HOST:localhost}:${DATABASE_PORT:3306}/${DATABASE_NAME}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USER}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: ${SERVER_PORT:8085}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+security:
+  enabled: true
+
+resetPassword:
+  link: ${RESET_PASSWORD_LINK}
+
+VPS:
+  info:
+    IP: ${VPS_IP}
