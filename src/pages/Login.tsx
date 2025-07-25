@@ -14,7 +14,7 @@ const Login = () => {
 
     try {
       await authService.login(username, password);
-      navigate("/home");
+      navigate("/");
     } catch (err: any) {
       console.error("Login error", err);
       setError(
