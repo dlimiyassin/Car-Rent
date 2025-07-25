@@ -14,7 +14,7 @@ const Login = () => {
 
     try {
       await authService.login(username, password);
-      navigate("/");
+      navigate("/Admin-dashboard");
     } catch (err: any) {
       console.error("Login error", err);
       setError(
@@ -26,7 +26,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
+    <div className="min-h-screen flex justify-center items-center">
       <form
         onSubmit={handleLogin}
         className="bg-white p-8 rounded shadow-md w-full max-w-sm"

@@ -27,6 +27,7 @@ function App() {
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/reservations" element={<Reservations />} />
             {/* Dashboards and protected routes will be added here */}
+            <Route path='/Admin-dashboard' element={<AdminDashboard />}/>
           </Routes>
         </Layout>
       </Suspense>

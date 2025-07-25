@@ -1,5 +1,5 @@
 const Home = () => (
-  <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100 to-white">
+  <div className="min-h-screen flex flex-col items-center justify-center ">
     <h1 className="text-4xl font-bold mb-4">Welcome to CarRent!</h1>
     <p className="mb-8 text-lg text-gray-700">Find your perfect ride. Rent from trusted owners.</p>
     <a href="/vehicles" className="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">Browse Cars</a>

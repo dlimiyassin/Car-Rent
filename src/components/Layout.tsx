@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext'; // adjust the path if needed
+import { useAuth } from '../auth/AuthContext';
+import backgroundImage from '../assets/pictures/background-1.jpg';
+import logoImage from '../assets/pictures/logo.png';
+import { Role } from '../entities';
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const { user, logout } = useAuth();
@@ -11,37 +14,53 @@ const Layout = ({ children }: { children: ReactNode }) => {
     navigate('/login');
   };
 
+  
+
   const authButtonClass =
-    'hover:underline text-white border border-white px-2 py-1 rounded';
+    'hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200';
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-blue-600 text-white p-4 flex justify-between items-center">
-        <Link to="/" className="text-2xl font-bold text-white">CarRent</Link>
-        <nav className="space-x-2">
-          <Link to="/vehicles" className="hover:underline text-white">Vehicles</Link>
-          <Link to="/contact" className="hover:underline text-white">Contact</Link>
+    <div
+      className="w-screen h-screen overflow-x-auto overflow-y-hidden bg-fixed bg-center bg-cover"
+      style={{ backgroundImage: `url(${backgroundImage})` }}
+    >
+      <div className=""> {/* overlay for readability */}
+        <header className="bg-white text-white p-4 flex justify-between items-center shadow-md ">
+          <div onClick={() => navigate('/')} className="text-3xl font-extrabold hover:cursor-pointer">
+              <img src={logoImage} alt="logo" className="h-10" />
+          </div>
 
-          {!user ? (
-            <>
-              <Link to="/login" className={authButtonClass}>Login</Link>
-              <Link to="/register" className={authButtonClass}>Register</Link>
-            </>
-          ) : (
-            <button 
-                onClick={handleLogout} 
-                className={`${authButtonClass} bg-transparent`}>
-                  Logout
-            </button>
-          )}
-        </nav>
-      </header>
+            <div className='flex flex-row space-x-5'>
+            {user?.roles?.includes(Role.ADMIN) && (
+              <Link to="/admin-dashboard" className={authButtonClass} aria-current="page">
+                Dashboard
+              </Link>
+            )}
+            <Link to="/vehicles" className={authButtonClass}>Vehicles</Link>
+            <Link to="/contact" className={authButtonClass}>Contact</Link>
+            </div>
+            <div className='flex flex-row space-x-3'>
+            {!user ? (
+              <>
+                <Link to="/login" className={authButtonClass}>Login</Link>
+                <Link to="/register" className={authButtonClass}>Register</Link>
+              </>
+            ) : (
+              <button
+                onClick={handleLogout}
+                className={`${authButtonClass} hover:border hover:border-light-blue`}
+                aria-label="Logout"
+              >
+                Logout
+              </button>
+            )}
+            </div>
 
-      <main className="flex-1 bg-gray-50 p-4">{children}</main>
+        </header>
 
-      <footer className="bg-blue-600 text-white text-center p-2">
-        &copy; {new Date().getFullYear()} CarRent. All rights reserved.
-      </footer>
+        <main className="flex-grow p-6 max-w-7xl mx-auto">{children}</main>
+      </div>
+
     </div>
   );
 };
