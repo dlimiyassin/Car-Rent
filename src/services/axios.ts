@@ -1,26 +1,41 @@
+// src/services/axios.ts
 import axios from 'axios';
-// import Cookies from 'js-cookie';
+import { authService } from './authService'; // your auth token service
 
 const api = axios.create({
-  baseURL: 'http://localhost:8085/api/',
+  baseURL: 'http://localhost:8085/api/', // your API base URL
 });
 
-// Request interceptor for JWT token
-api.interceptors.request.use((config) => {
-  // const token = Cookies.get('jwt') || localStorage.getItem('jwt');
-  // if (token) {
-  //   config.headers['Authorization'] = `Bearer ${token}`;
-  // }
-  return config;
-});
+// Request interceptor to add auth token
+api.interceptors.request.use(
+  config => {
+    const token = authService.getAccessToken();
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  error => Promise.reject(error)
+);
 
-// Response interceptor for token refresh (to be implemented)
+// Response interceptor to handle errors globally (e.g. 401)
 api.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    // Handle token refresh logic here
+  response => response,
+  async error => {
+    if (error.response && error.response.status === 401) {
+      // Optional: try to refresh token or logout
+      try {
+        await authService.refreshAccessToken();
+        // retry original request
+        return api.request(error.config);
+      } catch (refreshError) {
+        authService.logout();
+        window.location.href = '/login';
+        return Promise.reject(refreshError);
+      }
+    }
     return Promise.reject(error);
   }
 );
 
-export default api; 
+export default api;
