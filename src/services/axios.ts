@@ -3,7 +3,6 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: 'http://localhost:8085/api/',
-  withCredentials: true, // for HttpOnly cookies if backend supports
 });
 
 // Request interceptor for JWT token

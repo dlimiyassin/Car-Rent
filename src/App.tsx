@@ -7,7 +7,9 @@ import VehicleDetails from './pages/VehicleDetails';
 import Contact from './pages/Contact';
 import Register from './pages/Register';
 import Login from './pages/Login';
+import AdminDashboard from './pages/AdminDashboard';
 import Layout from './components/Layout';
+import Reservations from './pages/Reservations';
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/reservations" element={<Reservations />} />
             {/* Dashboards and protected routes will be added here */}
           </Routes>
         </Layout>

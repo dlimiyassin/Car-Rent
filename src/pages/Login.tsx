@@ -1,15 +1,83 @@
-const Login = () => (
-  <div className="max-w-md mx-auto py-8">
-    <h2 className="text-2xl font-bold mb-4">Login</h2>
-    <div className="bg-white rounded shadow p-6">
-      {/* Login form placeholder */}
-      <form className="flex flex-col gap-4">
-        <input className="border p-2 rounded" placeholder="Email" />
-        <input className="border p-2 rounded" placeholder="Password" type="password" />
-        <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded">Login</button>
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { authService } from '../services/authService';
+
+const Login = () => {
+  const [username, setUsername] = useState("admin@gmail.com");
+  const [password, setPassword] = useState("admin");
+  const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    try {
+      await authService.login(username, password);
+      navigate("/home");
+    } catch (err: any) {
+      console.error("Login error", err);
+      setError(
+        err?.response?.data?.message ||
+        err?.message ||
+        "Login failed. Please try again."
+      );
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex justify-center items-center bg-gray-100">
+      <form
+        onSubmit={handleLogin}
+        className="bg-white p-8 rounded shadow-md w-full max-w-sm"
+      >
+        <h2 className="text-2xl font-semibold mb-4 text-center">Login</h2>
+
+        {error && (
+          <div className="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">
+            {error}
+          </div>
+        )}
+
+        <div className="mb-4">
+          <label className="block text-gray-600 mb-1" htmlFor="username">
+            Email
+          </label>
+          <input
+            type="email"
+            id="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full px-3 py-2 border rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+            placeholder="Email"
+            required
+          />
+        </div>
+
+        <div className="mb-6">
+          <label className="block text-gray-600 mb-1" htmlFor="password">
+            Password
+          </label>
+          <input
+            type="password"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-3 py-2 border rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+            placeholder="Password"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded transition duration-200"
+        >
+          Log In
+        </button>
       </form>
     </div>
-  </div>
-);
+  );
+};
 
-export default Login; 
+export default Login;
