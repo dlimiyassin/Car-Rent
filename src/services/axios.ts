@@ -6,12 +6,16 @@ const api = axios.create({
   baseURL: 'http://localhost:8085/api/', // your API base URL
 });
 
-// Request interceptor to add auth token
+// Request interceptor to add auth token, except for login and register
 api.interceptors.request.use(
   config => {
-    const token = authService.getAccessToken();
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    const skipAuth =
+      config.url?.includes('/login') || config.url?.includes('/register');
+    if (!skipAuth) {
+      const token = authService.getAccessToken();
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },

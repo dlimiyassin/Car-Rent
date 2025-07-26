@@ -1,21 +1,15 @@
 import { useEffect, useState } from 'react';
-import api from '../services/axios';
-
-interface Vehicle {
-  id: string;
-  brand: string;
-  model: string;
-  type: string;
-  // Add other fields as needed
-}
+import { getAllVehicles } from '../services/vehicleService';
+import type { VehicleDto } from '../entities';
+import carImage from '../assets/pictures/background-3.jpg';
 
 const VehiclesList = () => {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [vehicles, setVehicles] = useState<VehicleDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    api.get('/vehicles')
+    getAllVehicles()
       .then(res => setVehicles(res.data))
       .catch(() => setError('Failed to load vehicles.'))
       .finally(() => setLoading(false));
@@ -24,17 +18,6 @@ const VehiclesList = () => {
   return (
     <div className="max-w-6xl mx-auto py-8">
       <h2 className="text-2xl font-bold mb-6">Available Vehicles</h2>
-      <form className="flex flex-wrap gap-4 mb-8">
-        <input className="border p-2 rounded w-40" placeholder="Brand" />
-        <input className="border p-2 rounded w-40" placeholder="Model" />
-        <select className="border p-2 rounded w-40">
-          <option value="">Type</option>
-          <option value="Sedan">Sedan</option>
-          <option value="SUV">SUV</option>
-          <option value="Electric">Electric</option>
-        </select>
-        <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded">Filter</button>
-      </form>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {loading && <div>Loading vehicles...</div>}
         {error && <div className="col-span-3 text-red-500">{error}</div>}
@@ -42,9 +25,11 @@ const VehiclesList = () => {
           <div className="col-span-3 text-center text-gray-500">No vehicles available.</div>
         )}
         {!loading && !error && vehicles.map(vehicle => (
-          <div key={vehicle.id} className="bg-white rounded shadow p-4">
+          <div key={vehicle.id} className="bg-white rounded shadow p-4 flex flex-col items-center">
+            <img src={carImage} alt="car" className="w-32 h-20 object-cover rounded mb-2" />
             <div className="font-semibold">{vehicle.brand} {vehicle.model}</div>
             <div className="text-sm text-gray-500">{vehicle.type}</div>
+            <div className="text-xs text-gray-400 mt-1">ID: {vehicle.id}</div>
           </div>
         ))}
       </div>
@@ -52,4 +37,4 @@ const VehiclesList = () => {
   );
 };
 
-export default VehiclesList; 
+export default VehiclesList;

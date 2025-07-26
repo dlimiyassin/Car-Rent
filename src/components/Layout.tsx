@@ -31,7 +31,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </div>
 
             <div className='flex flex-row space-x-5'>
-            {user?.roles?.includes(Role.ADMIN) && (
+            {user?.roles?.includes(Role.OWNER) && (
               <Link to="/admin-dashboard" className={authButtonClass} aria-current="page">
                 Dashboard
               </Link>
