@@ -2,7 +2,7 @@
 import api from './axios';
 import { jwtDecode } from 'jwt-decode';
 import { BehaviorSubject } from 'rxjs';
-import type { Role, User } from '../entities';
+import type { JwtPayload, Role, UserDto } from '../entities';
 
 export type AuthTokens = {
   accessToken: string;
@@ -12,7 +12,7 @@ export type AuthTokens = {
 class AuthService {
   private isRefreshing = false;
   private subscribers: ((token: string) => void)[] = [];
-  private userSubject = new BehaviorSubject<User | null>(this.decode());
+  private userSubject = new BehaviorSubject<UserDto | null>(this.decode());
   private loggedInSubject = new BehaviorSubject<boolean>(!!this.getAccessToken());
 
   public user$ = this.userSubject.asObservable();
@@ -38,26 +38,25 @@ class AuthService {
     localStorage.removeItem('refreshToken');
   }
 
-  public decodeUser(token: string): User | null {
+public decodeUser(token: string): UserDto | null {
     try {
-      const decoded: any = jwtDecode(token);
+      const decoded = jwtDecode<JwtPayload>(token);
+
       return {
         id: decoded.sub,
         firstName: decoded.firstName,
         lastName: decoded.lastName,
-        email: decoded.email,
-        phoneNumber: decoded.phoneNumber,
-        password: '',
-        enabled: decoded.enabled,
-        status: decoded.status,
+        email: decoded.sub, // sub is the email in your JWT
+        phoneNumber: '',    // Not in JWT, so set as empty or fetch separately
         roles: decoded.roles || [],
       };
-    } catch {
+    } catch (error) {
+      console.error('Failed to decode JWT:', error);
       return null;
     }
   }
 
-  public async login(email: string, password: string): Promise<User> {
+  public async login(email: string, password: string): Promise<UserDto> {
     const res = await api.post('/auth/login', { email, password });
     const { accessToken, refreshToken } = res.data;
     this.saveTokens({ accessToken, refreshToken });
@@ -68,7 +67,7 @@ class AuthService {
     return user;
   }
 
-  public async register(userData: Partial<User>): Promise<User> {
+  public async register(userData: Partial<UserDto>): Promise<UserDto> {
     const res = await api.post('/auth/register', userData);
     const { accessToken, refreshToken } = res.data;
     this.saveTokens({ accessToken, refreshToken });
@@ -110,6 +109,8 @@ class AuthService {
       this.subscribers.forEach((cb) => cb(accessToken));
       return accessToken;
     } catch (err) {
+      console.log('Error refreshing token:', err);
+      
       this.logout();
       throw new Error('Session expired');
     } finally {
@@ -118,14 +119,13 @@ class AuthService {
     }
   }
 
-  public decode(): User | null {
+  public decode(): UserDto | null {
     const token = this.getAccessToken();
     return token ? this.decodeUser(token) : null;
   }
 
   public getRoleLabel(role: string): string {
     const map: Record<string, string> = {
-      ROLE_ADMIN: 'Admin',
       ROLE_USER: 'User',
       ROLE_OWNER: 'Owner',
     };
