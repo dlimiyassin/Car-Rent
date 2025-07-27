@@ -1,7 +1,7 @@
 const Contact = () => (
   <div className="max-w-xl mx-auto py-8">
     <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
-    <form className="bg-white rounded shadow p-6 flex flex-col gap-4">
+    <form className="rounded shadow p-6 flex flex-col gap-4">
       <input className="border p-2 rounded" placeholder="Full Name" />
       <input className="border p-2 rounded" placeholder="Email" />
       <textarea className="border p-2 rounded" placeholder="Your message..." rows={4} />

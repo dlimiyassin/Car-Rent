@@ -10,6 +10,7 @@ import Login from './pages/Login';
 import OwnerDashboard from './pages/OwnerDashboard';
 import Layout from './components/Layout';
 import Reservations from './pages/Reservations';
+import About from './pages/about';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
             <Route path="/vehicles" element={<VehiclesList />} />
             <Route path="/vehicles/:id" element={<VehicleDetails />} />
             <Route path="/contact" element={<Contact />} />
+             <Route path="/about" element={<About />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
             <Route path="/reservations" element={<Reservations />} />

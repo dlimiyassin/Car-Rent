@@ -10,7 +10,7 @@ const api = axios.create({
 api.interceptors.request.use(
   config => {
     const skipAuth =
-      config.url?.includes('/login') || config.url?.includes('/register');
+      config.url?.includes('/login') || config.url?.includes('/register') || config.url?.includes('/vehicles');
     if (!skipAuth) {
       const token = authService.getAccessToken();
       if (token) {
