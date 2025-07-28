@@ -3,28 +3,27 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import logoImage from '../assets/pictures/logo.png';
 import { useState } from 'react';
-import { Home, Car, Phone, Info, PanelRightOpen, PanelRightClose } from 'lucide-react'; // Lucide icons
+import { Car, HeartPlus, Users, ListOrdered, LayoutDashboard } from 'lucide-react';
 
-const sidebarLinks = [
-  { to: '/', icon: <Home />, label: 'Home' },
-  { to: '/vehicles', icon: <Car />, label: 'Our Fleet' },
-  { to: '/contact', icon: <Phone />, label: 'Contact US' },
-  { to: '/about', icon: <Info />, label: 'About US' },
-];
 
 const Layout = ({ children }: { children: ReactNode }) => {
+  const sidebarLinks = [
+    { to: '/admin-dashboard', icon: <LayoutDashboard />, label: 'Dashboard' },
+    { to: '/reservations', icon: <ListOrdered />, label: 'Reservations' },
+    { to: '/vehicles', icon: <Car />, label: 'Vehicules' },
+    { to: '/clients', icon: <Users />, label: 'Clients' },
+  ];
+  const supportLink = { to: '/support', icon: <HeartPlus />, label: 'Support' };
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
+  // Sidebar is closed by default
+  const [collapsed, setCollapsed] = useState(true);
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
-
-  const authButtonClass =
-    'hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200';
 
   // Check if user is authenticated and has 'ROLE_OWNER'
   const isOwner =
@@ -36,35 +35,85 @@ const Layout = ({ children }: { children: ReactNode }) => {
       {isOwner && (
         <aside
           className={`bg-white shadow-md flex flex-col transition-all duration-300 ${
-            collapsed ? 'w-16' : 'w-56'}`}>
-          <div
-            className="flex items-center justify-between p-4 cursor-pointer"
-            onClick={() => setCollapsed((c) => !c)}
-          >
-            {!collapsed && <img src={logoImage} alt="logo" className="h-10" />}
-            <div
-              className="ml-auto w-8 h-8 hover:border-light-blue transition-colors duration-200">
-              {collapsed ? <PanelRightOpen /> : <PanelRightClose />}
-            </div>
+            collapsed ? 'w-14' : 'w-56'
+          }`}
+          onMouseEnter={() => setCollapsed(false)}
+          onMouseLeave={() => setCollapsed(true)}
+        >
+          <div className="flex flex-col items-center justify-center pt-5">
+            <img
+              src={logoImage}
+              alt="logo"
+              className="w-10 mx-auto transition-all duration-300"
+            />
+            <span
+              className={`mt-2 text-xl font-bold text-black transition-all duration-300 ${
+                collapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'
+              }`}
+              style={{
+                transitionProperty: 'opacity, width',
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              EliteRide
+            </span>
           </div>
           <nav className="flex-1 flex flex-col space-y-2 mt-4">
             {sidebarLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`flex items-center text-black px-4 py-2 rounded transition-colors duration-200 hover:bg-blue-100 hover:text-black  ${  location.pathname === link.to ? 'bg-blue-100 font-semibold' : ''  }`} >
-                <span className="text-xl">{link.icon}</span>
-                {!collapsed && <span className="ml-3">{link.label}</span>}
+                className={`flex items-center text-black px-4 py-2 rounded transition-all duration-300 hover:bg-blue-100 hover:text-black ${
+                  location.pathname === link.to ? 'bg-blue-100 font-semibold' : ''
+                }`}
+              >
+                <span className="text-xl transition-all duration-300">{link.icon}</span>
+                <span
+                  className={`ml-3 transition-all duration-300 ${
+                    collapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'
+                  }`}
+                  style={{
+                    transitionProperty: 'opacity, width',
+                    overflow: 'hidden',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {link.label}
+                </span>
               </Link>
             ))}
           </nav>
+          {/* Support link at the bottom */}
+          <div className={`${collapsed ? '' : 'flex justify-center'} mt-auto mb-4`}>
+            <Link
+              to={supportLink.to}
+              className={`flex items-center text-black px-4 py-2 rounded transition-all duration-300 hover:bg-blue-100 hover:text-black ${
+                location.pathname === supportLink.to ? 'bg-blue-100 font-semibold' : ''
+              }`}
+            >
+              <span className="text-xl transition-all duration-300">{supportLink.icon}</span>
+              <span
+                className={`ml-3 transition-all duration-300 ${
+                  collapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'
+                }`}
+                style={{
+                  transitionProperty: 'opacity, width',
+                  overflow: 'hidden',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {supportLink.label}
+              </span>
+            </Link>
+          </div>
         </aside>
       )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Navbar/Header */}
-        <header className="w-full bg-white p-3 flex justify-between items-center shadow-md z-10">
+        <header className="w-full bg-white p-3 flex justify-between items-center z-10">
           {/* Hide logo/title if owner, else show */}
           {!isOwner && (
             <div
@@ -72,22 +121,37 @@ const Layout = ({ children }: { children: ReactNode }) => {
               className="text-3xl font-extrabold hover:cursor-pointer flex items-center"
             >
               <img src={logoImage} alt="logo" className="h-10" />
-              <span className="ml-2 text-blue-700 font-bold hidden sm:inline">CarRent</span>
+              <span className="ml-2 text-black text-2xl font-bold hidden sm:inline">
+                EliteRide
+              </span>
             </div>
           )}
 
           {!isOwner && (
             <nav className="flex flex-row space-x-5 flex-1 justify-center">
-              <Link to="/" className={authButtonClass} aria-current="page">
+              <Link
+                to="/"
+                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                aria-current="page"
+              >
                 Home
               </Link>
-              <Link to="/vehicles" className={authButtonClass}>
+              <Link
+                to="/vehicles"
+                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+              >
                 Our Fleet
               </Link>
-              <Link to="/contact" className={authButtonClass}>
+              <Link
+                to="/contact"
+                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+              >
                 Contact US
               </Link>
-              <Link to="/about" className={authButtonClass}>
+              <Link
+                to="/about"
+                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+              >
                 About US
               </Link>
             </nav>
@@ -95,17 +159,23 @@ const Layout = ({ children }: { children: ReactNode }) => {
           <div className="flex flex-row space-x-3 ml-auto">
             {!user ? (
               <>
-                <Link to="/login" className={authButtonClass}>
+                <Link
+                  to="/login"
+                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                >
                   Login
                 </Link>
-                <Link to="/register" className={authButtonClass}>
+                <Link
+                  to="/register"
+                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                >
                   Register
                 </Link>
               </>
             ) : (
               <button
                 onClick={handleLogout}
-                className={`${authButtonClass} hover:border hover:border-light-blue ml-auto`}
+                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200 hover:border hover:border-light-blue ml-auto"
                 aria-label="Logout"
                 style={{ marginLeft: 'auto' }}
               >
