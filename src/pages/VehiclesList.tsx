@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { MoveUpRight } from 'lucide-react';
 import carDefaultImage from '../assets/pictures/car.jpg';
 import pic2 from '../assets/pictures/pic2.jpg';
+import { useNavigate } from 'react-router-dom';
 //import type { VehicleDto } from '@/entities';
 //import { getAllVehicles } from '@/services/vehicleService';
 //import type VehicleList from './VehicleList';
@@ -42,7 +43,7 @@ const VehiclesList = () => {
   //    .catch(() => setError('Failed to load vehicles.'))
   //    .finally(() => setLoading(false));
   //}, []);
-
+  const navigate = useNavigate();
   const topRef = useRef(null);
   const cardsRef = useRef(null);
   const topInView = useInView(topRef, { once: true, margin: '-100px' });
@@ -59,18 +60,19 @@ const VehiclesList = () => {
           className="w-full h-full object-cover rounded-3xl shadow-lg border-4 border-white"
           initial={{ opacity: 0, scale: 0.98 }}
           animate={topInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 1 }}
           style={{ maxHeight: '380px' }}
+          loading="eager"
         />
         <motion.div
           className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20"
           initial={{ opacity: 0, y: 20 }}
           animate={topInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
           <div className='font-extrabold text-6xl text-white mt-5'>Our Fleet</div><br />
           <div className="rounded-full px-8 py-2 text-white font-semibold text-lg shadow flex items-center gap-2 pointer-events-auto">
-            <a href="/" className="hover:text-red-600 transition-colors">Home</a>
+            <div onClick={()=> {navigate('/')}}  className="hover:text-red-600 transition-colors hover:cursor-pointer">Home</div>
             <span className="mx-2">/</span>
             <span className="text-red-600">Our Fleet</span>
           </div>
@@ -81,11 +83,12 @@ const VehiclesList = () => {
       <motion.div
         ref={cardsRef}
         initial="hidden"
-        animate={cardsInView ? "visible" : "hidden"}
+        animate={topInView && cardsInView ? "visible" : "hidden"}
         variants={{
           hidden: {},
           visible: {
             transition: {
+              delayChildren: 0.5, // delay cards after hero
               staggerChildren: 0.15,
             },
           },
