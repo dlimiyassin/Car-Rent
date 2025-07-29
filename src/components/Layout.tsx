@@ -131,26 +131,26 @@ const Layout = ({ children }: { children: ReactNode }) => {
             <nav className="flex flex-row space-x-5 flex-1 justify-center">
               <Link
                 to="/"
-                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/' ? 'text-red-600 font-bold' : 'text-black'}`}
                 aria-current="page"
               >
                 Home
               </Link>
               <Link
                 to="/vehicles"
-                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/vehicles' ? 'text-red-600 font-bold' : 'text-black'}`}
               >
                 Our Fleet
               </Link>
               <Link
                 to="/contact"
-                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/contact' ? 'text-red-600 font-bold' : 'text-black'}`}
               >
                 Contact US
               </Link>
               <Link
                 to="/about"
-                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/about' ? 'text-red-600 font-bold' : 'text-black'}`}
               >
                 About US
               </Link>
@@ -161,13 +161,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
               <>
                 <Link
                   to="/login"
-                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/login' ? 'text-red-600 font-bold' : 'text-black'}`}
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
-                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/register' ? 'text-red-600 font-bold' : 'text-black'}`}
                 >
                   Register
                 </Link>
