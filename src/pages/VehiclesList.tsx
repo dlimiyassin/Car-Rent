@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MoveUpRight } from 'lucide-react';
 import carDefaultImage from '../assets/pictures/car.jpg';
@@ -49,34 +49,47 @@ const VehiclesList = () => {
   const topInView = useInView(topRef, { once: true, margin: '-100px' });
   const cardsInView = useInView(cardsRef, { once: true, margin: '-100px' });
 
+  // Preload pic2 before showing animation
+  const [imageReady, setImageReady] = useState(false);
+  useEffect(() => {
+    const img = new window.Image();
+    img.onload = () => setImageReady(true);
+    img.onerror = () => setImageReady(true);
+    img.src = pic2;
+  }, []);
+
   return (
     <div className="min-h-screen bg-white pb-16">
       {/* Top image and breadcrumb */}
       <div className="relative w-full h-72 md:h-96 mb-8" ref={topRef}>
-        <div className="absolute inset-0 bg-black rounded-3xl opacity-30 z-10" />
-        <motion.img
-          src={pic2}
-          alt="Our Fleet"
-          className="w-full h-full object-cover rounded-3xl shadow-lg border-4 border-white"
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={topInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1 }}
-          style={{ maxHeight: '380px' }}
-          loading="eager"
-        />
-        <motion.div
-          className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20"
-          initial={{ opacity: 0, y: 20 }}
-          animate={topInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <div className='font-extrabold text-6xl text-white mt-5'>Our Fleet</div><br />
-          <div className="rounded-full px-8 py-2 text-white font-semibold text-lg shadow flex items-center gap-2 pointer-events-auto">
-            <div onClick={()=> {navigate('/')}}  className="hover:text-red-600 transition-colors hover:cursor-pointer">Home</div>
-            <span className="mx-2">/</span>
-            <span className="text-red-600">Our Fleet</span>
-          </div>
-        </motion.div>
+        {imageReady && (
+          <>
+            <div className="absolute inset-0 bg-black rounded-3xl opacity-30 z-10" />
+            <motion.img
+              src={pic2}
+              alt="Our Fleet"
+              className="w-full h-full object-cover rounded-3xl shadow-lg border-4 border-white"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={topInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 1 }}
+              style={{ maxHeight: '380px' }}
+              loading="eager"
+            />
+            <motion.div
+              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20"
+              initial={{ opacity: 0, y: 20 }}
+              animate={topInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <div className='font-extrabold text-6xl text-white mt-5'>Our Fleet</div><br />
+              <div className="rounded-full px-8 py-2 text-white font-semibold text-lg shadow flex items-center gap-2 pointer-events-auto">
+                <div onClick={()=> {navigate('/')}}  className="hover:text-red-600 transition-colors hover:cursor-pointer">Home</div>
+                <span className="mx-2">/</span>
+                <span className="text-red-600">Our Fleet</span>
+              </div>
+            </motion.div>
+          </>
+        )}
       </div>
 
       {/* Car cards */}
@@ -91,15 +104,14 @@ const VehiclesList = () => {
               delayChildren: 0.5, // delay cards after hero
               staggerChildren: 0.15,
             },
-          },
-        }}
+          }}}
         className="max-w-7xl pt-10 mx-auto px-4"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-40">
           {cars.map((car, index) => (
             <motion.div
               key={index}
-              className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 flex flex-col"
+              className="bg-white p-2 rounded-xl shadow-lg overflow-hidden border-2 border-gray-100 flex flex-col"
               variants={{
                 hidden: { y: 50, opacity: 0 },
                 visible: { y: 0, opacity: 1, transition: { duration: 0.6, type: 'spring', stiffness: 100 } },
