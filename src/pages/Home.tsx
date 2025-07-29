@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { MoveUpRight , MoveRight, CircleDashed } from 'lucide-react';
 
+import carDefaultImage from '../assets/pictures/car.jpg';
 import pic1 from '../assets/pictures/pic1.jpg';
 import pic2 from '../assets/pictures/pic2.jpg';
 import pic3 from '../assets/pictures/pic3.jpg';
@@ -379,7 +380,7 @@ const Home = () => {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={aboutInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.5 : 0, duration: 0.6 }}
+            transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.2 : 0, duration: 0.3 }}
             className="text-gray-600"
           >
             Welcome to <strong>Maroki Cars</strong> – where my lifelong obsession...
@@ -389,7 +390,7 @@ const Home = () => {
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               animate={aboutInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.8 + idx * 0.2 : 0, duration: 0.6 }}
+              transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.3 + idx * 0.2 : 0, duration: 0.3 }}
               className="flex items-start gap-4"
             >
               <img src={elm?.svg} alt="Description" className='h-8 w-8' />
@@ -517,7 +518,7 @@ const Home = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={footerInView ? { y: 0, opacity: 1 } : {}}
           transition={{
-            delay: footerInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + services.length * 0.1 + 0.2 : 0,
+            delay: footerInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 : 0,
             duration: 0.5,
           }}
         >
@@ -530,7 +531,7 @@ const Home = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={footerInView ? { y: 0, opacity: 1 } : {}}
           transition={{
-            delay: footerInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + services.length * 0.1 + 0.4 : 0,
+            delay: footerInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 : 0,
             duration: 0.5,
           }}
         >
@@ -581,7 +582,7 @@ const Home = () => {
             className="bg-white border rounded-3xl shadow-md w-[260px] flex-shrink-0"
           >
             <img
-              src={car.image}
+              src={carDefaultImage}
               alt={car.name}
               className="w-full h-48 object-cover rounded-t-3xl"
             />
