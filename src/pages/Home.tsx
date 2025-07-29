@@ -1,6 +1,6 @@
 // src/pages/Home.tsx
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { MoveUpRight , MoveRight, CircleDashed } from 'lucide-react';
 
 import pic1 from '../assets/pictures/pic1.jpg';
@@ -68,6 +68,30 @@ const Home = () => {
   const [but3, setBut3] = useState(false);
   const [but4, setBut4] = useState(false);
 
+  const cars = [
+  {
+    category: "Economic Car",
+    name: "Dacia Stepway",
+    image: '/assets/pictures/car3.jpg',
+    doors: 4,
+    passengers: 5,
+  },
+  {
+    category: "Sport Car",
+    name: "Kia Sportage",
+    image: '/assets/pictures/pic2.jpg',
+    doors: 4,
+    passengers: 5,
+  },
+  {
+    category: "Sport Car",
+    name: "Q3 S-Line 2025",
+    image: '/assets/pictures/pic1.jpg',
+    doors: 4,
+    passengers: 5,
+  },
+];
+
 
   const features = [
     {
@@ -115,10 +139,27 @@ const Home = () => {
     return () => clearInterval(interval);
   }, [imagesReady]);
 
+  // Refs for in-view animations
+  const heroRef = useRef(null);
+  const aboutRef = useRef(null);
+  const servicesRef = useRef(null);
+  const footerRef = useRef(null);
+  const ref = useRef(null);
+
+  const inView = useInView(ref, { once: true });
+  const heroInView = useInView(heroRef, { once: true, margin: '-100px' });
+  const aboutInView = useInView(aboutRef, { once: true, margin: '-100px' });
+  const servicesInView = useInView(servicesRef, { once: true, margin: '-100px' });
+  const footerInView = useInView(footerRef, { once: true, margin: '-100px' });
+
   return (
     <div>
       {/* Background with overlay and animation */}
-      <div
+      <motion.div
+        ref={heroRef}
+        initial={{ opacity: 0, y: 50 }}
+        animate={heroInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.8 }}
         className="relative w-full rounded-3xl bg-center bg-cover overflow-hidden transition-all duration-1000"
         style={{ height: '600px' }}
       >
@@ -282,10 +323,16 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Additional content section */}
-      <div className="bg-gray-100 py-0">
+      <motion.div
+        ref={aboutRef}
+        initial={{ opacity: 0, y: 50 }}
+        animate={aboutInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.8 }}
+        className="bg-gray-100 py-0"
+      >
           {/* Rolling belt (marquee) */}
           <div className="w-full bg-black border-y-4 border-y-red-600 overflow-hidden">
             <div
@@ -309,56 +356,63 @@ const Home = () => {
               ))}
             </div>
           </div>
-      </div>
+      </motion.div>
 
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center p-6 md:p-16">
-      <div className="rounded-[60px] overflow-hidden shadow-lg">
-        <img src={pic1} alt="Maroki Rider" className="w-full object-cover" />
-      </div>
-      <div className="space-y-6">
-        <span className="text-sm font-medium text-red-500">* About Us</span>
-        <AnimatedTitle text={MAIN_TITLE} />
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: MAIN_TITLE_WORDS.length * 0.15 + 0.5, duration: 0.6 }}
-          className="text-gray-600"
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={aboutInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="rounded-[60px] overflow-hidden shadow-lg"
         >
-          Welcome to <strong>Maroki Cars</strong> – where my lifelong obsession...
-        </motion.p>
-        {features.map((elm, idx) => (
-          <motion.div
-            key={idx}
+          <img src={pic1} alt="Maroki Rider" className="w-full object-cover" />
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={aboutInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="space-y-6"
+        >
+          <span className="text-sm font-medium text-red-500">* About Us</span>
+          <AnimatedTitle text={MAIN_TITLE} />
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: MAIN_TITLE_WORDS.length * 0.15 + 0.8 + idx * 0.2, duration: 0.6 }}
-            className="flex items-start gap-4"
+            animate={aboutInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.5 : 0, duration: 0.6 }}
+            className="text-gray-600"
           >
-            <img src={elm?.svg} alt="Description" className='h-8 w-8' />
-            <div>
-              <h3 className="font-semibold">{elm?.title}</h3>
-              <p className="text-gray-500 text-sm">{elm?.description}</p>
-            </div>
-          </motion.div>
-        ))}
-            <div
-              className="flex flex-row items-center"
-              onMouseEnter={() => setBut4(false)}
-              onMouseLeave={() => setBut4(true)}
+            Welcome to <strong>Maroki Cars</strong> – where my lifelong obsession...
+          </motion.p>
+          {features.map((elm, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              animate={aboutInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.8 + idx * 0.2 : 0, duration: 0.6 }}
+              className="flex items-start gap-4"
             >
-              <motion.button
-                className="bg-red-600 px-4 py-2 rounded-3xl shadow text-white font-semibold overflow-hidden"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Contact Us
-              </motion.button>
-
+              <img src={elm?.svg} alt="Description" className='h-8 w-8' />
+              <div>
+                <h3 className="font-semibold">{elm?.title}</h3>
+                <p className="text-gray-500 text-sm">{elm?.description}</p>
+              </div>
+            </motion.div>
+          ))}
+          <div
+            className="flex flex-row items-center"
+            onMouseEnter={() => setBut4(false)}
+            onMouseLeave={() => setBut4(true)}
+          >
+            <motion.button
+              className="bg-red-600 px-4 py-2 rounded-3xl shadow text-white font-semibold overflow-hidden"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Contact Us
+            </motion.button>
             <motion.span
-              className={`rounded-full ${
-                but4 ? "bg-red-600 text-white" : "bg-white text-red-600"
-              } p-2 font-bold transition-all duration-300 ease-in-out ml-2`}
+              className={`rounded-full ${but4 ? "bg-red-600 text-white" : "bg-white text-red-600"} p-2 font-bold transition-all duration-300 ease-in-out ml-2`}
               initial={{ x: 0, y: 0 }}
               animate={{ x: 0, y: 0 }}
               transition={{ duration: 0.3 }}
@@ -369,12 +423,18 @@ const Home = () => {
                 <MoveRight className="transition-transform duration-300" />
               )}
             </motion.span>
-            </div>
-      </div>
+          </div>
+        </motion.div>
     </div>
 
 
-        <div className="bg-white py-16 px-4 sm:px-6 lg:px-8">
+      <motion.div
+        ref={servicesRef}
+        initial={{ opacity: 0, y: 50 }}
+        animate={servicesInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.8 }}
+        className="bg-white py-16 px-4 sm:px-6 lg:px-8"
+      >
       <div className="max-w-7xl mx-auto">
         {/* Animated Title */}
         <div className="text-center mb-12">
@@ -421,9 +481,9 @@ const Home = () => {
               key={index}
               className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100"
               initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
+              animate={servicesInView ? { y: 0, opacity: 1 } : {}}
               transition={{
-                delay: SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + index * 0.1,
+                delay: servicesInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + index * 0.1 : 0,
                 type: "spring",
                 stiffness: 100,
               }}
@@ -452,11 +512,12 @@ const Home = () => {
 
         {/* Footer Text */}
         <motion.p
+          ref={footerRef}
           className="text-center text-gray-700 mb-8 max-w-3xl mx-auto"
           initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          animate={footerInView ? { y: 0, opacity: 1 } : {}}
           transition={{
-            delay: SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + services.length * 0.1 + 0.2,
+            delay: footerInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + services.length * 0.1 + 0.2 : 0,
             duration: 0.5,
           }}
         >
@@ -467,9 +528,9 @@ const Home = () => {
         <motion.div
           className="flex justify-center"
           initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          animate={footerInView ? { y: 0, opacity: 1 } : {}}
           transition={{
-            delay: SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + services.length * 0.1 + 0.4,
+            delay: footerInView ? SERVICES_TITLE_WORDS.length * 0.1 + SERVICES_SUBTITLE_WORDS.length * 0.05 + services.length * 0.1 + 0.4 : 0,
             duration: 0.5,
           }}
         >
@@ -502,8 +563,60 @@ const Home = () => {
             </motion.span>
           </div>
         </motion.div>
+
+            <section ref={ref} className="py-16 bg-white">
+      <div className="text-center mb-12">
+        <span className="text-red-500 font-semibold">* Our Fleets</span>
+        <h2 className="text-4xl md:text-5xl font-bold text-black mt-2">
+          Explore our perfect and <br /> extensive fleet
+        </h2>
       </div>
-    </div>
+      <div className="flex overflow-x-auto gap-4 px-4 sm:justify-center">
+        {cars.map((car, index) => (
+          <motion.div
+            key={index}
+            initial={{ y: 50, opacity: 0 }}
+            animate={inView ? { y: 0, opacity: 1 } : {}}
+            transition={{ delay: index * 0.1, duration: 0.5 }}
+            className="bg-white border rounded-3xl shadow-md w-[260px] flex-shrink-0"
+          >
+            <img
+              src={car.image}
+              alt={car.name}
+              className="w-full h-48 object-cover rounded-t-3xl"
+            />
+            <div className="p-4">
+              <span className="text-xs bg-gray-100 px-3 py-1 rounded-full text-gray-600 font-semibold">
+                {car.category}
+              </span>
+              <h3 className="mt-2 font-bold text-lg text-black">{car.name}</h3>
+              <div className="flex justify-between text-sm text-gray-600 mt-4">
+                <span className="flex items-center gap-1">
+                  <span role="img" aria-label="door">
+                    🏦
+                  </span>
+                  Doors: {car.doors}
+                </span>
+                <span className="flex items-center gap-1">
+                  <span role="img" aria-label="passengers">
+                    👥
+                  </span>
+                  {car.passengers} Passengers
+                </span>
+              </div>
+              <div className="flex justify-end mt-4">
+                <button className="text-red-600 hover:text-red-800 transition-transform hover:scale-110">
+                  <MoveUpRight />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+
+      </div>
+    </motion.div>
       
       <style>{`
           @keyframes marquee {
