@@ -50,7 +50,7 @@ export default function Login() {
 
     try {
       await authService.login(username, password);
-      navigate("/Admin-dashboard");
+      navigate("/owner/dashboard");
     } catch (err: unknown) {
       console.error("Login error", err);
       let message = "Login failed. Please try again.";

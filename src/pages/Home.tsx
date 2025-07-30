@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { MoveUpRight , MoveRight, CircleDashed, Users, CheckCircle2, XCircle } from 'lucide-react';
-import carDefaultImage from '../assets/pictures/car.jpg';
+import carDefaultImage from '../assets/pictures/cars/car-1.jpg';
 import pic1 from '../assets/pictures/pic1.jpg';
 import pic2 from '../assets/pictures/pic2.jpg';
 import pic3 from '../assets/pictures/pic3.jpg';
@@ -39,7 +39,7 @@ function preloadImages(imageArray: string[], callback: () => void) {
 const HERO_SENTENCE = "Experience Unrivaled Luxury on Every Journey.";
 const HERO_WORDS = HERO_SENTENCE.split(" ");
 
-const MAIN_TITLE = "Ride With Maroki Rider – Feel the Spirit of Morocco";
+const MAIN_TITLE = "Ride With Elite Ride – Experience California in Style";
 const MAIN_TITLE_WORDS = MAIN_TITLE.split(" ");
 
 const SERVICES_TITLE = "Our Services";
@@ -49,7 +49,7 @@ const SERVICES_SUBTITLE = "Explore our wide range of rental services";
 const SERVICES_SUBTITLE_WORDS = SERVICES_SUBTITLE.split(" ");
 
 const FOOTER_TEXT =
-  "Offering luxury and affordable car rental services in Morocco—with fast delivery and airport pickup from Casablanca, Marrakech, and beyond.";
+  "Providing luxury and reliable chauffeured transport services in California—with fast delivery and airport pickup from Los Angeles, San Francisco, and beyond.";
 
 const Home = () => {
   const [currentImage, setCurrentImage] = useState(0);
@@ -377,7 +377,7 @@ const Home = () => {
             transition={{ delay: aboutInView ? MAIN_TITLE_WORDS.length * 0.15 + 0.2 : 0, duration: 0.3 }}
             className="text-gray-600"
           >
-            Welcome to <strong>Maroki Cars</strong> – where my lifelong obsession...
+            Welcome to <strong>Elite Ride</strong> – where our passion for premium transportation meets California’s vibrant spirit...
           </motion.p>
           {features.map((elm, idx) => (
             <motion.div

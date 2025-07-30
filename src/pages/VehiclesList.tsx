@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MoveUpRight, MoveRight, Users, CheckCircle2, XCircle } from 'lucide-react';
-import carDefaultImage from '../assets/pictures/car.jpg';
+import carDefaultImage from '../assets/pictures/cars/car-1.jpg';
 import pic2 from '../assets/pictures/pic2.jpg';
 import { useNavigate } from 'react-router-dom';
 //import type { VehicleDto } from '@/entities';

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Mail, MapPin, Phone, Facebook, Instagram, MoveUpRight, MoveRight } from 'lucide-react';
 import logo from '../assets/pictures/logo-white.png';
-import pic3 from '../assets/pictures/pic3.jpg';
+import pic3 from '../assets/pictures/contact-1.jpg';
 import { useNavigate } from 'react-router-dom';
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -135,11 +135,11 @@ const Contact = () => {
         >
           <div className="flex flex-col items-center">
             <img src={logo} alt="Logo" className="h-16 mb-4" />
-            <p className="text-gray-700 text-center mb-4">Reach out for reservations, questions, or just to say hello. We're here to help you ride in style!</p>
+            <p className="text-gray-700 text-center mb-4">Reach out for reservations, questions, or just to say hello. We're here to help you travel California in style!</p>
             <ul className="space-y-4 text-gray-700 w-full">
               <li className="flex items-center gap-3"><Phone /> <span>+212 660 169 575</span></li>
               <li className="flex items-center gap-3"><Mail /> <span>info@marokicars.com</span></li>
-              <li className="flex items-start gap-3"><MapPin className="mt-1" /> <span>Casablanca, 2 Rue Mokallad<br />Al aakili bourgogne,<br />Casablanca Maroc</span></li>
+              <li className="flex items-start gap-3"><MapPin className="mt-1" /> <span>Los Angeles, 123 Main Street<br />Downtown,<br />California, USA</span></li>
             </ul>
             <div className="flex gap-4 mt-6 text-2xl">
               <a href="#" className="hover:text-blue-500"><Facebook /></a>

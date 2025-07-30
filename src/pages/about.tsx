@@ -1,9 +1,10 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import pic1 from '../assets/pictures/pic1.jpg';
-import pic2 from '../assets/pictures/pic2.jpg';
+import pic1 from '../assets/pictures/about-2.jpg';
+import pic2 from '../assets/pictures/about-1.jpg';
 import svg1 from '../assets/svg/car-svgrepo-com.svg';
 import svg2 from '../assets/svg/order-1-svgrepo-com.svg';
+import svg3 from '../assets/svg/healtcare-stroke-rounded.svg';
 import { MoveRight } from 'lucide-react';
 
 const features = [
@@ -20,7 +21,7 @@ const features = [
   {
     title: 'Customer Care',
     description: '24/7 support and personalized service for your peace of mind.',
-    svg: svg2,
+    svg: svg3,
   },
 ];
 
@@ -94,7 +95,7 @@ const About = () => {
             transition={{ delay: 0.6, duration: 0.3 }}
             className="text-gray-600"
           >
-            Elite Ride is dedicated to providing a seamless, luxurious, and reliable car rental experience. Our diverse fleet, easy booking, and customer-first approach make us the top choice for travelers and locals alike. Whether you need a car for business, adventure, or comfort, we have you covered.
+            Elite Ride is dedicated to providing seamless, luxurious, and reliable chauffeured transport services. Our diverse fleet, easy booking, and customer-first approach make us the top choice for travelers and locals in California. Whether you need a ride for business, leisure, or special occasions, we have you covered.
           </motion.p>
           <div className="flex flex-row items-center mt-4">
             <motion.button

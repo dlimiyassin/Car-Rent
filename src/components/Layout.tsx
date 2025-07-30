@@ -15,12 +15,12 @@ import { Facebook, Instagram } from 'lucide-react';
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const sidebarLinks = [
-    { to: '/admin-dashboard', icon: <LayoutDashboard />, label: 'Dashboard' },
-    { to: '/reservations', icon: <ListOrdered />, label: 'Reservations' },
-    { to: '/vehicles', icon: <Car />, label: 'Vehicules' },
-    { to: '/clients', icon: <Users />, label: 'Clients' },
+    { to: '/owner/dashboard', icon: <LayoutDashboard />, label: 'Dashboard' },
+    { to: '/owner/reservations', icon: <ListOrdered />, label: 'Reservations' },
+    { to: '/owner/vehicles', icon: <Car />, label: 'Vehicules' },
+    { to: '/owner/clients', icon: <Users />, label: 'Clients' },
   ];
-  const supportLink = { to: '/support', icon: <HeartPlus />, label: 'Support' };
+  const supportLink = { to: '/owner/support', icon: <HeartPlus />, label: 'Support' };
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -41,17 +41,17 @@ const Layout = ({ children }: { children: ReactNode }) => {
       {/* Navbar/Header */}
       <header className="w-full bg-white p-3 flex justify-between items-center z-50 sticky top-0">
           {/* Hide logo/title if owner, else show */}
-          {!isOwner && (
+          
             <div
               onClick={() => navigate('/')}
-              className="text-3xl font-extrabold hover:cursor-pointer flex items-center"
+              className={`${user ? 'scale-75' : ''} text-3xl font-extrabold hover:cursor-pointer flex items-center`}
             >
               <img src={logoImage} alt="logo" className="h-10" />
               <span className="ml-2 text-black text-2xl font-bold hidden sm:inline">
                 EliteRide
               </span>
             </div>
-          )}
+          
 
           {!isOwner && (
             <nav className="flex flex-row space-x-5 flex-1 justify-center">
@@ -117,25 +117,6 @@ const Layout = ({ children }: { children: ReactNode }) => {
           onMouseEnter={() => setCollapsed(false)}
           onMouseLeave={() => setCollapsed(true)}
         >
-          <div className="flex flex-col items-center justify-center pt-5">
-            <img
-              src={logoImage}
-              alt="logo"
-              className="w-10 mx-auto transition-all duration-300"
-            />
-            <span
-              className={`mt-2 text-xl font-bold text-black transition-all duration-300 ${
-                collapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'
-              }`}
-              style={{
-                transitionProperty: 'opacity, width',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              EliteRide
-            </span>
-          </div>
           <nav className="flex-1 flex flex-col space-y-2 mt-4">
             {sidebarLinks.map((link) => (
               <Link
@@ -197,11 +178,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <div>
           <img
             src={logo}
-            alt="MarokiCars Logo"
+            alt="Elite Ride Logo"
             className="h-16 mb-4"
           />
           <p className="text-gray-300">
-            reserve your ride with Maroki Cars and hit the road today.
+            Reserve your ride with Elite Ride and travel California in comfort.
           </p>
         </div>
 
@@ -219,10 +200,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <div>
           <h4 className="font-semibold text-lg mb-3">Services</h4>
           <ul className="space-y-2 text-gray-300">
-            <li>Casablanca Airport</li>
-            <li>Marrakech Airport</li>
-            <li>Rabat Airport</li>
-            <li>Agadir Airport</li>
+            <li>Los Angeles Airport</li>
+            <li>San Francisco Airport</li>
+            <li>San Diego Airport</li>
+            <li>Sacramento Airport</li>
           </ul>
         </div>
 
@@ -236,13 +217,12 @@ const Layout = ({ children }: { children: ReactNode }) => {
             </li>
             <li className="flex items-center gap-2">
               <Mail size={16} />
-              info@marokicars.com
+              info@californiaDrive.com
             </li>
             <li className="flex items-start gap-2">
               <MapPin size={16} className="mt-1" />
-              Casablanca, 2 Rue Mokallad<br />
-              Al aakili bourgogne,<br />
-              Casablanca Maroc
+              San Francisco<br />
+              California US
             </li>
           </ul>
         </div>
@@ -251,7 +231,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       {/* Bottom Section */}
       <div className="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
         <p className="text-sm text-gray-500">
-          © 2025 MarokiCars. All rights reserved.
+          © 2025 Elite Ride. All rights reserved.
         </p>
 
         {/* Social Icons */}
