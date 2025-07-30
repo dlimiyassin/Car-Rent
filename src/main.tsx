@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
 import { store } from './store/store';
 import './index.css';
-import { AuthProvider } from './auth/AuthContext';
+import { AuthProvider } from './features/auth/AuthContext';
 
 const queryClient = new QueryClient();
 

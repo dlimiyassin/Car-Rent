@@ -1,10 +1,10 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import pic1 from '../assets/pictures/about-2.jpg';
-import pic2 from '../assets/pictures/about-1.jpg';
-import svg1 from '../assets/svg/car-svgrepo-com.svg';
-import svg2 from '../assets/svg/order-1-svgrepo-com.svg';
-import svg3 from '../assets/svg/healtcare-stroke-rounded.svg';
+import pic1 from '../../assets/pictures/about-2.jpg';
+import pic2 from '../../assets/pictures/about-1.jpg';
+import svg1 from '../../assets/svg/car-svgrepo-com.svg';
+import svg2 from '../../assets/svg/order-1-svgrepo-com.svg';
+import svg3 from '../../assets/svg/healtcare-stroke-rounded.svg';
 import { MoveRight } from 'lucide-react';
 
 const features = [

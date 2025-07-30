@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../features/auth/AuthContext';
 import logoImage from '../assets/pictures/logo.png';
 import { useState } from 'react';
 import { Car, HeartPlus, Users, ListOrdered, LayoutDashboard } from 'lucide-react';

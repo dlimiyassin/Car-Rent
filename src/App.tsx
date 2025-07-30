@@ -1,19 +1,19 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Suspense } from 'react';
 import './index.css';
-import Home from './pages/Home';
-import VehiclesList from './pages/VehiclesList';
-import VehicleDetails from './pages/VehicleDetails';
-import Contact from './pages/Contact';
-import Register from './pages/Register';
-import Login from './pages/Login';
-import OwnerDashboard from './owner-profile/OwnerDashboard';
-import Layout from './components/Layout';
-import About from './pages/about';
-import OwnerVehiclesList from './owner-profile/owner-vehicles-list';
-import OwnerReservationsList from './owner-profile/owner-reservations';
-import OwnerClientList from './owner-profile/owner-client-list';
-import OwnerSupport from './owner-profile/owner-support';
+import Home from './features/pages/Home';
+import VehiclesList from './features/pages/VehiclesList';
+import VehicleDetails from './features/pages/VehicleDetails';
+import Contact from './features/pages/Contact';
+import Register from './features/auth/Register';
+import Login from './features/auth/Login';
+import OwnerDashboard from './features/owner-profile/OwnerDashboard';
+import Layout from './layouts/Layout';
+import About from './features/pages/about';
+import OwnerVehiclesList from './features/owner-profile/owner-vehicles-list';
+import OwnerReservationsList from './features/owner-profile/owner-reservations';
+import OwnerClientList from './features/owner-profile/owner-client-list';
+import OwnerSupport from './features/owner-profile/owner-support';
 
 function App() {
   return (

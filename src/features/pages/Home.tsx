@@ -2,12 +2,12 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { MoveUpRight , MoveRight, CircleDashed, Users, CheckCircle2, XCircle } from 'lucide-react';
-import carDefaultImage from '../assets/pictures/cars/car-1.jpg';
-import pic1 from '../assets/pictures/pic1.jpg';
-import pic2 from '../assets/pictures/pic2.jpg';
-import pic3 from '../assets/pictures/pic3.jpg';
-import svg1 from '../assets/svg/car-svgrepo-com.svg'
-import svg2 from '../assets/svg/order-1-svgrepo-com.svg'
+import carDefaultImage from '../../assets/pictures/cars/car-1.jpg';
+import pic1 from '../../assets/pictures/pic1.jpg';
+import pic2 from '../../assets/pictures/pic2.jpg';
+import pic3 from '../../assets/pictures/pic3.jpg';
+import svg1 from '../../assets/svg/car-svgrepo-com.svg'
+import svg2 from '../../assets/svg/order-1-svgrepo-com.svg'
 import * as React from "react"
 import { ChevronDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -15,7 +15,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {  Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover"
-import { AnimatedTitle } from "../components/AnimatedTitle";
+import { AnimatedTitle } from "../../components/AnimatedTitle";
 
 
 const images = [pic1, pic2, pic3];

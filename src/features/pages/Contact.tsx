@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Mail, MapPin, Phone, Facebook, Instagram, MoveUpRight, MoveRight } from 'lucide-react';
-import logo from '../assets/pictures/logo-white.png';
-import pic3 from '../assets/pictures/contact-1.jpg';
+import logo from '../../assets/pictures/logo-white.png';
+import pic3 from '../../assets/pictures/contact-1.jpg';
 import { useNavigate } from 'react-router-dom';
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });

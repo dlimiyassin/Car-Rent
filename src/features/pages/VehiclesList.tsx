@@ -1,11 +1,11 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MoveUpRight, MoveRight, Users, CheckCircle2, XCircle } from 'lucide-react';
-import car1 from '../assets/pictures/cars/car-1.jpg'
-import car2 from '../assets/pictures/cars/car-3.jpg'
-import car3 from '../assets/pictures/cars/car-5.jpeg'
-import carDefaultImage from '../assets/pictures/cars/car-6.jpeg';
-import pic2 from '../assets/pictures/pic2.jpg';
+import car1 from '../../assets/pictures/cars/car-1.jpg'
+import car2 from '../../assets/pictures/cars/car-3.jpg'
+import car3 from '../../assets/pictures/cars/car-5.jpeg'
+import carDefaultImage from '../../assets/pictures/cars/car-6.jpeg';
+import pic2 from '../../assets/pictures/pic2.jpg';
 import { useNavigate } from 'react-router-dom';
 import type { VehicleDto } from '@/entities';
 
