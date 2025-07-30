@@ -46,8 +46,11 @@ export interface VehicleDto {
   brand: string;
   model: string;
   type: string;
-  owner: OwnerDto;
+  owner: OwnerDto | null;
   reservations?: ReservationDto[];
+  images: string[]
+  passengers: number;
+  availability: boolean
 }
 
 export interface MessageDto {

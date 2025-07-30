@@ -1,48 +1,52 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MoveUpRight, MoveRight, Users, CheckCircle2, XCircle } from 'lucide-react';
-import carDefaultImage from '../assets/pictures/cars/car-1.jpg';
+import car1 from '../assets/pictures/cars/car-1.jpg'
+import car2 from '../assets/pictures/cars/car-3.jpg'
+import car3 from '../assets/pictures/cars/car-5.jpeg'
+import carDefaultImage from '../assets/pictures/cars/car-6.jpeg';
 import pic2 from '../assets/pictures/pic2.jpg';
 import { useNavigate } from 'react-router-dom';
-//import type { VehicleDto } from '@/entities';
-//import { getAllVehicles } from '@/services/vehicleService';
-//import type VehicleList from './VehicleList';
+import type { VehicleDto } from '@/entities';
 
-const cars = [
+const cars: VehicleDto[] = [
   {
-    category: 'Economic Car',
-    name: 'Dacia Stepway',
-    image: carDefaultImage,
-    availability: 'Available',
+    id: '1',
+    brand: 'Mercedes',
+    model: '2024',
+    type: 'Sport',
+    owner: null,
+    reservations: [],
+    images: [car1],
+    availability: true,
     passengers: 5,
   },
-  {
-    category: 'Sport Car',
-    name: 'Kia Sportage',
-    image: carDefaultImage,
-    availability: 'Not Available',
-    passengers: 5,
-  },
-  {
-    category: 'Sport Car',
-    name: 'Q3 S-Line 2025',
-    image: carDefaultImage,
-    availability: 'Available',
-    passengers: 5,
-  },
+{
+  id: '2',
+  brand: 'Cadillac',
+  model: 'Escalade 2024',
+  type: 'Luxury SUV',
+  owner: null,
+  reservations: [],
+  images: [car2], 
+  availability: true,
+  passengers: 7,
+},
+{
+  id: '3',
+  brand: 'BMW',
+  model: 'M5 2024',
+  type: 'Sport Sedan',
+  owner: null,
+  reservations: [],
+  images: [car3],
+  availability: true,
+  passengers: 5,
+}
+
 ];
 
 const VehiclesList = () => {
-  //const [vehicles, setVehicles] = useState<VehicleDto[]>([]);
-  //const [loading, setLoading] = useState(true);
-  //const [error, setError] = useState<string | null>(null);
-//
-  //useEffect(() => {
-  //  getAllVehicles()
-  //    .then(res => setVehicles(res.data))
-  //    .catch(() => setError('Failed to load vehicles.'))
-  //    .finally(() => setLoading(false));
-  //}, []);
   const navigate = useNavigate();
   const topRef = useRef(null);
   const cardsRef = useRef(null);
@@ -110,7 +114,7 @@ const VehiclesList = () => {
         className="max-w-7xl pt-10 mx-auto px-4"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-40">
-          {cars.map((car, index) => (
+          {cars.map((car:VehicleDto, index) => (
             <motion.div
               key={index}
               className="bg-white p-2 rounded-xl shadow-lg overflow-hidden border-2 border-gray-100 flex flex-col hover:cursor-pointer"
@@ -119,25 +123,28 @@ const VehiclesList = () => {
                 visible: { y: 0, opacity: 1, transition: { duration: 0.6, type: 'spring', stiffness: 100 } },
               }}
               whileHover={{ scale: 1.03, boxShadow: '0 8px 32px rgba(0,0,0,0.12)' }}
-                                  onMouseEnter={() => setCardButtonHover(index)}
-                                  onMouseLeave={() => setCardButtonHover(null)}
+              onMouseEnter={() => setCardButtonHover(index)}
+              onMouseLeave={() => setCardButtonHover(null)}
             >
               <img
-                src={car.image || carDefaultImage}
-                alt={car.name}
+                src={car.images && car.images.length > 0 ? car.images[0] : carDefaultImage}
+                alt={car.brand + ' ' + car.model}
                 className="w-full h-48 object-cover rounded-t-xl"
                 style={{ background: '#f3f4f6' }}
                 onError={e => (e.currentTarget.src = carDefaultImage)}
               />
               <div className="p-6 flex flex-col flex-1">
                 <span className="text-xs w-fit bg-gray-100 px-3 py-1 rounded-full text-gray-600 font-semibold mb-2">
-                  {car.category}
+                  {car.type}
                 </span>
-                <h3 className="font-bold text-lg text-black mb-2">{car.name}</h3>
+                <h3 className="font-bold text-lg text-black mb-2">{car.brand + ' ' + car.model}</h3>
                 <div className="flex justify-between text-sm text-gray-600 mb-4">
                   <span className="flex items-center gap-1">
-                    {car.availability === 'Available' ? (
-                      <CheckCircle2 className="text-green-500 w-4 h-4" aria-label="available" />
+                    {car.availability ? (
+                      <span className='flex flex-row items-center justify-center gap-1 '>
+                        <CheckCircle2 className="text-green-500 w-4 h-4" aria-label="available" />
+                        <p>Available</p>
+                      </span>
                     ) : (
                       <XCircle className="text-red-500 w-4 h-4" aria-label="not available" />
                     )}
