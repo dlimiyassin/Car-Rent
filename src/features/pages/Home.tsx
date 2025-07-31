@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label"
 import {  Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover"
 import { AnimatedTitle } from "../../components/animations/AnimatedTitle";
 import type { VehicleDto } from '@/types/VehicleDto';
-
+import { useNavigate } from 'react-router-dom';
 
 const images = [pic1, pic2, pic3];
 
@@ -39,7 +39,6 @@ function preloadImages(imageArray: string[], callback: () => void) {
     img.src = src;
   });
 }
-
 const HERO_SENTENCE = "Experience Unrivaled Luxury on Every Journey.";
 const HERO_WORDS = HERO_SENTENCE.split(" ");
 
@@ -53,7 +52,7 @@ const SERVICES_SUBTITLE = "Explore our wide range of rental services";
 const SERVICES_SUBTITLE_WORDS = SERVICES_SUBTITLE.split(" ");
 
 const FOOTER_TEXT =
-  "Providing luxury and reliable chauffeured transport services in California—with fast delivery and airport pickup from Los Angeles, San Francisco, and beyond.";
+"Providing luxury and reliable chauffeured transport services in California—with fast delivery and airport pickup from Los Angeles, San Francisco, and beyond.";
 
 const Home = () => {
   const [currentImage, setCurrentImage] = useState(0);
@@ -66,7 +65,8 @@ const Home = () => {
   const [but3, setBut3] = useState(false);
   const [but4, setBut4] = useState(false);
   const [cardButtonHover, setCardButtonHover] = useState<number | null>(null);
-
+  
+  const navigate = useNavigate();
 const cars: VehicleDto[] = [
   {
     id: '1',
@@ -597,6 +597,7 @@ const cars: VehicleDto[] = [
           {cars.map((car:VehicleDto, index) => (
             <motion.div
               key={index}
+              onClick={() => navigate(`/vehicles/${car.id}`)}
               className="bg-white p-2 rounded-xl shadow-lg overflow-hidden border-2 border-gray-100 flex flex-col hover:cursor-pointer"
               variants={{
                 hidden: { y: 50, opacity: 0 },
