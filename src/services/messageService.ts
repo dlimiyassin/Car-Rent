@@ -1,5 +1,5 @@
 import axios from './axios';
-import { type MessageDto } from '../entities';
+import { type MessageDto } from '../types/entities';
 
 const API_URL = '/api/messages';
 

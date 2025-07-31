@@ -1,5 +1,5 @@
 import axios from './axios';
-import { type VehicleDto } from '../entities';
+import { type VehicleDto } from '../types/entities';
 
 const API_URL = 'http://localhost:8085/api/vehicles';
 

@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { authService } from '../../services/authService';
-import type { User } from '../../entities';
+import type { UserDto } from '../../types/entities';
 
 interface AuthContextType {
-  user: User | null;
+  user: UserDto | null;
   token: string | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (userData: Partial<User>) => Promise<void>;
+  register: (userData: Partial<UserDto>) => Promise<void>;
   logout: () => void;
   isAuthenticated: boolean;
 }
@@ -14,7 +14,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(authService.decode());
+  const [user, setUser] = useState<UserDto | null>(authService.decode());
   const [token, setToken] = useState<string | null>(authService.getAccessToken());
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setToken(authService.getAccessToken());
   };
 
-  const register = async (userData: Partial<User>) => {
+  const register = async (userData: Partial<UserDto>) => {
     const registeredUser = await authService.register(userData);
     setUser(registeredUser);
     setToken(authService.getAccessToken());

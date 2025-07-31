@@ -7,7 +7,7 @@ import car3 from '../../assets/pictures/cars/car-5.jpeg'
 import carDefaultImage from '../../assets/pictures/cars/car-6.jpeg';
 import pic2 from '../../assets/pictures/pic2.jpg';
 import { useNavigate } from 'react-router-dom';
-import type { VehicleDto } from '@/entities';
+import type { VehicleDto } from '@/types/entities';
 
 const cars: VehicleDto[] = [
   {

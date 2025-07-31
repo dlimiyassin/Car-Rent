@@ -2,7 +2,7 @@
 import api from './axios';
 import { jwtDecode } from 'jwt-decode';
 import { BehaviorSubject } from 'rxjs';
-import type { JwtPayload, Role, UserDto } from '../entities';
+import type { JwtPayload, Role, UserDto } from '../types/entities';
 
 export type AuthTokens = {
   accessToken: string;
