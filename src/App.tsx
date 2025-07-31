@@ -14,10 +14,12 @@ import OwnerVehiclesList from './features/owner-profile/owner-vehicles-list';
 import OwnerReservationsList from './features/owner-profile/owner-reservations';
 import OwnerClientList from './features/owner-profile/owner-client-list';
 import OwnerSupport from './features/owner-profile/owner-support';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Suspense fallback={<div className="flex items-center justify-center h-screen">Loading...</div>}>
         <Layout>
           <Routes>

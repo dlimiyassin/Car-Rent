@@ -63,7 +63,7 @@ const VehicleDetails = () => {
     return (
       <div className="max-w-2xl mx-auto py-16 text-center">
         <h2 className="text-2xl font-bold mb-4">Vehicle Not Found</h2>
-        <button onClick={() => navigate(-1)} className="bg-red-600 text-white px-4 py-2 rounded-md mt-4 flex items-center gap-2 mx-auto">
+        <button onClick={() => navigate(-1)} className="bg-red-600 text-white px-4 py-2 rounded-md mt-4 flex items-center gap-2 mx-auto hover:cursor-pointer">
           <MoveLeft className="w-4 h-4" /> Go Back
         </button>
       </div>
@@ -85,13 +85,20 @@ const VehicleDetails = () => {
               alt="Contact Us"
               className="w-full h-full object-cover rounded-3xl shadow-lg border-4 border-white"
               initial={{ opacity: 0, scale: 0.98 }}
-              animate={heroInView ? { opacity: 1, scale: 1 } : {}}
+              animate={heroInView ? { opacity: 1, scale: 1 } : {} }
               transition={{ duration: 1 }}
               style={{ maxHeight: '380px' }}
               loading="eager"
             />
+            {/* Animated overlay gradient */}
             <motion.div
-              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20"
+              className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-red-600/30 via-black/10 to-orange-400/20 z-20 pointer-events-none"
+              initial={{ opacity: 0 }}
+              animate={heroInView ? { opacity: 1 } : {}}
+              transition={{ duration: 1.2, delay: 0.2 }}
+            />
+            <motion.div
+              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-30"
               initial={{ opacity: 0, y: 20 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
@@ -151,7 +158,7 @@ const VehicleDetails = () => {
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
-              className={`w-2 h-2 rounded-full ${index === currentIndex ? 'bg-white' : 'bg-white/40'} transition`}
+              className={`w-2 h-2 rounded-full ${index === currentIndex ? 'bg-white' : 'bg-white/40'} transition hover:cursor-pointer`}
             />
           ))}
         </div>

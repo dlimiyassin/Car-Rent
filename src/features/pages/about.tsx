@@ -99,7 +99,7 @@ const About = () => {
           </motion.p>
           <div className="flex flex-row items-center mt-4">
             <motion.button
-              className="bg-red-600 px-4 py-2 rounded-3xl shadow text-white font-semibold overflow-hidden"
+              className="bg-red-600 px-4 py-2 rounded-3xl shadow text-white font-semibold overflow-hidden hover:cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

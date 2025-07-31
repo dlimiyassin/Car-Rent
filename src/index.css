@@ -25,12 +25,12 @@ h1 {
   font-size: 3.2em;
   line-height: 1.1;
 }
-
+body {
+  overflow-x: hidden;
+}
 
 html,
 body {
-  overflow-x: hidden;
-  overflow-y: auto;
   margin: 0;
   padding: 0;
 }

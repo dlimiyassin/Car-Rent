@@ -103,7 +103,7 @@ const Contact = () => {
           />
           <div className="flex flex-row items-center mt-2">
             <motion.button
-              className="bg-red-600 px-6 py-3 rounded-3xl shadow text-white font-semibold overflow-hidden"
+              className="bg-red-600 px-6 py-3 rounded-3xl shadow text-white font-semibold overflow-hidden hover:cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               type="submit"

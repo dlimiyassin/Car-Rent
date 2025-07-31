@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Switch } from "@radix-ui/react-switch";
 import { Mail, Facebook, Instagram } from "lucide-react";
-import backgroundImage from "../../assets/pictures/pic2.jpg";
+import backgroundImage from "../../assets/pictures/cars/car-4.jpg";
 
 export default function Register() {
   const navigate = useNavigate();

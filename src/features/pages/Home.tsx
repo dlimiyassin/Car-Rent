@@ -9,6 +9,7 @@ import carDefaultImage from '../../assets/pictures/cars/car-6.jpeg';
 import pic1 from '../../assets/pictures/pic1.jpg';
 import pic2 from '../../assets/pictures/pic2.jpg';
 import pic3 from '../../assets/pictures/pic3.jpg';
+import pic4 from '../../assets/pictures/home-1.jpg';
 import svg1 from '../../assets/svg/car-svgrepo-com.svg'
 import svg2 from '../../assets/svg/order-1-svgrepo-com.svg'
 import * as React from "react"
@@ -217,7 +218,7 @@ const cars: VehicleDto[] = [
               onMouseLeave={() => setBut1(true)}
             >
               <motion.button
-                className="bg-white px-4 py-2 rounded-3xl shadow text-black font-semibold overflow-hidden"
+                className="bg-white px-4 py-2 rounded-3xl shadow text-black font-semibold overflow-hidden hover:cursor-pointer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -244,7 +245,7 @@ const cars: VehicleDto[] = [
               onMouseLeave={() => setBut2(true)}
             >
               <motion.button
-                className="bg-white px-4 py-2 rounded-3xl shadow text-black font-semibold overflow-hidden"
+                className="bg-white px-4 py-2 rounded-3xl shadow text-black font-semibold overflow-hidden hover:cursor-pointer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -378,7 +379,7 @@ const cars: VehicleDto[] = [
           transition={{ duration: 0.8, delay: 0.2 }}
           className="rounded-[60px] overflow-hidden shadow-lg"
         >
-          <img src={pic1} alt="Maroki Rider" className="w-full object-cover" />
+          <img src={pic4} alt="Maroki Rider" className="w-full object-cover" />
         </motion.div>
         <motion.div
           initial={{ opacity: 0, x: 50 }}
@@ -417,7 +418,7 @@ const cars: VehicleDto[] = [
             onMouseLeave={() => setBut4(true)}
           >
             <motion.button
-              className="bg-red-600 px-4 py-2 rounded-3xl shadow text-white font-semibold overflow-hidden"
+              className="bg-red-600 px-4 py-2 rounded-3xl shadow text-white font-semibold overflow-hidden hover:cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -552,7 +553,7 @@ const cars: VehicleDto[] = [
             onMouseLeave={() => setBut3(true)}
           >
             <motion.button
-              className="bg-red-600 px-6 py-3 rounded-3xl shadow text-white font-semibold overflow-hidden"
+              className="bg-red-600 px-6 py-3 rounded-3xl shadow text-white font-semibold overflow-hidden hover:cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

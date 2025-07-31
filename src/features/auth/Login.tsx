@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { authService } from '../../services/authService';
-import backgroundImage from '../../assets/pictures/pic1.jpg';
+import backgroundImage from '../../assets/pictures/cars/car-4.jpg';
 import { motion } from "framer-motion";
 import { Facebook, Apple } from "lucide-react";
 import { Switch } from "@radix-ui/react-switch";

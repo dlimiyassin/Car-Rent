@@ -47,9 +47,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
     user && Array.isArray(user.roles) && user.roles.includes(Role.OWNER);
 
   return (
-    <div className="flex flex-col w-screen min-h-screen">
+    <div className="flex flex-col w-screen min-h-screen ">
       {/* Navbar/Header */}
-      <header className="w-full bg-white p-3 z-50 sticky top-0">
+      <header className="sticky w-full bg-white p-3 z-50  top-0">
         <div className="flex flex-row items-center justify-between w-full">
           {/* Logo */}
           <div
@@ -247,7 +247,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </div>
         </aside>
       )}
-      <main className="flex flex-col w-full flex-1 min-h-0 overflow-y-auto">{children}</main>
+      <main className="flex flex-col w-full flex-1 min-h-0">{children}</main>
       </div>
 
       {/* Footer */}
