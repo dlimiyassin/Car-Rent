@@ -146,7 +146,10 @@ const VehiclesList = () => {
                         <p>Available</p>
                       </span>
                     ) : (
-                      <XCircle className="text-red-500 w-4 h-4" aria-label="not available" />
+                      <span className='flex flex-row items-center justify-center gap-1 '>
+                        <XCircle className="text-red-500 w-4 h-4" aria-label="not available" />
+                        <p>Occupied</p>
+                      </span>
                     )}
                     {car.availability}
                   </span>

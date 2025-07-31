@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { Facebook, Instagram } from 'lucide-react';
+import { Role } from '@/types/Role';
 
 
 const Layout = ({ children }: { children: ReactNode }) => {
@@ -26,83 +27,161 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
   // Sidebar is closed by default
   const [collapsed, setCollapsed] = useState(true);
+  const [navOpen, setNavOpen] = useState(false); // For mobile nav
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
 
+  const navigateToHome = () => {
+    if (!user) {
+      navigate('/'); 
+    } else {
+      navigate('/owner/dashboard');
+    }
+  }
+
   // Check if user is authenticated and has 'ROLE_OWNER'
   const isOwner =
-    user && Array.isArray(user.roles) && user.roles.includes('ROLE_OWNER');
+    user && Array.isArray(user.roles) && user.roles.includes(Role.OWNER);
 
   return (
     <div className="flex flex-col w-screen min-h-screen">
       {/* Navbar/Header */}
-      <header className="w-full bg-white p-3 flex justify-between items-center z-50 sticky top-0">
-          {/* Hide logo/title if owner, else show */}
-          
-            <div
-              onClick={() => navigate('/')}
-              className={`${user ? 'scale-75' : ''} text-3xl font-extrabold hover:cursor-pointer flex items-center`}
-            >
-              <img src={logoImage} alt="logo" className="h-10" />
-              <span className="ml-2 text-black text-2xl font-bold hidden sm:inline">
-                EliteRide
-              </span>
-            </div>
-          
+      <header className="w-full bg-white p-3 z-50 sticky top-0">
+        <div className="flex flex-row items-center justify-between w-full">
+          {/* Logo */}
+          <div
+            onClick={navigateToHome}
+            className={`${user ? 'scale-75' : ''} text-3xl font-extrabold hover:cursor-pointer flex items-center`}
+          >
+            <img src={logoImage} alt="logo" className="h-10" />
+            <span className="ml-2 text-black text-2xl font-bold hidden md:inline">
+              EliteRide
+            </span>
+          </div>
 
-          {!isOwner && (
-            <nav className="flex flex-row space-x-5 flex-1 justify-center">
-              <Link
-                to="/"
-                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/' ? 'text-red-600 font-bold' : 'text-black'}`}
-                aria-current="page"
-              >
-                Home
-              </Link>
-              <Link
-                to="/vehicles"
-                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/vehicles' ? 'text-red-600 font-bold' : 'text-black'}`}
-              >
-                Our Fleet
-              </Link>
-              <Link
-                to="/contact"
-                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/contact' ? 'text-red-600 font-bold' : 'text-black'}`}
-              >
-                Contact US
-              </Link>
-              <Link
-                to="/about"
-                className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/about' ? 'text-red-600 font-bold' : 'text-black'}`}
-              >
-                About US
-              </Link>
-            </nav>
-          )}
-          <div className="flex flex-row space-x-3 ml-auto">
-            {!user ? (
-              <>
+          {/* Hamburger for mobile */}
+          <button
+            className="md:hidden ml-auto p-2 focus:outline-none"
+            onClick={() => setNavOpen((open) => !open)}
+            aria-label="Toggle navigation menu"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex flex-row space-x-5 flex-1 justify-center">
+            {!isOwner && (
+              <nav className="flex flex-row space-x-5 flex-1 justify-center">
+                <Link
+                  to="/"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  aria-current="page"
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/vehicles"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/vehicles' ? 'text-red-600 font-bold' : 'text-black'}`}
+                >
+                  Our Fleet
+                </Link>
+                <Link
+                  to="/contact"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/contact' ? 'text-red-600 font-bold' : 'text-black'}`}
+                >
+                  Contact US
+                </Link>
+                <Link
+                  to="/about"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/about' ? 'text-red-600 font-bold' : 'text-black'}`}
+                >
+                  About US
+                </Link>
+              </nav>
+            )}
+            <div className="flex flex-row space-x-3 ml-auto">
+              {!user ? (
                 <Link
                   to="/login"
                   className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/login' ? 'text-red-600 font-bold' : 'text-black'}`}
                 >
                   Sign In
                 </Link>
-              </>
-            ) : (
-              <button
-                onClick={handleLogout}
-                className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200 hover:border hover:border-light-blue ml-auto"
-                aria-label="Logout"
-                style={{ marginLeft: 'auto' }}
-              >
-                Logout
-              </button>
-            )}
+              ) : (
+                <button
+                  onClick={handleLogout}
+                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200 hover:border hover:border-light-blue ml-auto"
+                  aria-label="Logout"
+                  style={{ marginLeft: 'auto' }}
+                >
+                  Logout
+                </button>
+              )}
+            </div>
           </div>
+        </div>
+        {/* Mobile Nav: show only when navOpen is true */}
+        {navOpen && (
+          <div className="flex flex-col md:hidden mt-4 space-y-2 animate-fade-in-down">
+            {!isOwner && (
+              <nav className="flex flex-col space-y-2">
+                <Link
+                  to="/"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  aria-current="page"
+                  onClick={() => setNavOpen(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/vehicles"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/vehicles' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  onClick={() => setNavOpen(false)}
+                >
+                  Our Fleet
+                </Link>
+                <Link
+                  to="/contact"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/contact' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  onClick={() => setNavOpen(false)}
+                >
+                  Contact US
+                </Link>
+                <Link
+                  to="/about"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/about' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  onClick={() => setNavOpen(false)}
+                >
+                  About US
+                </Link>
+              </nav>
+            )}
+            <div className="flex flex-col space-y-2 mt-2">
+              {!user ? (
+                <Link
+                  to="/login"
+                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/login' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  onClick={() => setNavOpen(false)}
+                >
+                  Sign In
+                </Link>
+              ) : (
+                <button
+                  onClick={() => { setNavOpen(false); handleLogout(); }}
+                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200 hover:border hover:border-light-blue"
+                  aria-label="Logout"
+                >
+                  Logout
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Main Content */}
@@ -113,9 +192,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <aside
           className={`bg-white shadow-md flex flex-col transition-all duration-300 ${
             collapsed ? 'w-14' : 'w-56'
-          }`}
+          } h-[calc(100vh-64px)] sticky top-[64px]`}
           onMouseEnter={() => setCollapsed(false)}
           onMouseLeave={() => setCollapsed(true)}
+          style={{ maxHeight: 'calc(100vh - 64px)' }}
         >
           <nav className="flex-1 flex flex-col space-y-2 mt-4">
             {sidebarLinks.map((link) => (

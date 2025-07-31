@@ -18,7 +18,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {  Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover"
-import { AnimatedTitle } from "../../components/AnimatedTitle";
+import { AnimatedTitle } from "../../components/animations/AnimatedTitle";
 import type { VehicleDto } from '@/types/VehicleDto';
 
 
@@ -98,7 +98,7 @@ const cars: VehicleDto[] = [
   owner: null,
   reservations: [],
   images: [car3],
-  availability: true,
+  availability: false,
   passengers: 5,
 }
 
@@ -195,7 +195,7 @@ const cars: VehicleDto[] = [
         <div className="absolute inset-0 bg-black rounded-3xl opacity-50 z-10" />
         <div className="relative z-20 flex flex-col items-center justify-center h-full">
         {/* Animated text */}
-          <div className="w-[60%] text-white text-7xl font-bold text-center space-x-2 flex flex-wrap justify-center px-4">
+          <div className="w-[60%] text-white text-2xl md:text-5xl lg:text-7xl font-bold text-center space-x-2 flex flex-wrap justify-center px-4">
             {HERO_WORDS.map((word, index) => (
               <motion.span
                 key={index}
@@ -210,7 +210,7 @@ const cars: VehicleDto[] = [
           </div>
 
           {/* Buttons */}
-          <div className="flex justify-center gap-4 mt-10 z-20">
+          <div className="hidden md:flex justify-center gap-4 mt-10 z-20">
             <div
               className="flex flex-row items-center"
               onMouseEnter={() => setBut1(false)}
@@ -343,7 +343,7 @@ const cars: VehicleDto[] = [
         initial={{ opacity: 0, y: 50 }}
         animate={aboutInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
-        className="bg-gray-100 py-0"
+        className="bg-gray-100 mt-2 py-0"
       >
           {/* Rolling belt (marquee) */}
           <div className="w-full bg-black border-y-4 border-y-red-600 overflow-hidden">
@@ -626,7 +626,10 @@ const cars: VehicleDto[] = [
                         <p>Available</p>
                       </span>
                     ) : (
-                      <XCircle className="text-red-500 w-4 h-4" aria-label="not available" />
+                      <span className='flex flex-row items-center justify-center gap-1 '>
+                        <XCircle className="text-red-500 w-4 h-4" aria-label="not available" />
+                        <p>Occupied</p>
+                      </span>
                     )}
                     {car.availability}
                   </span>
