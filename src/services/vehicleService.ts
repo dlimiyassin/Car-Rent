@@ -23,6 +23,11 @@ export const deleteVehicle = async (id: number | null) => {
   const response = await axios.delete<VehicleDto>(`${API_URL}/${id}`);
   return response.data;
 };
+
+
+
+
+
 export const exportVehiclesPdf = async (vehicleDtos: VehicleDto[], fields: string[]) => {
   const response = await axios.post<Blob>(`${API_URL}/export/pdf?fields=${fields.join(',')}`, vehicleDtos, { responseType: 'blob' });
   return response.data;

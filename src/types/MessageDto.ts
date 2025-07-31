@@ -1,5 +1,5 @@
 export interface MessageDto {
-  id?: string;
+  id: number | null;
   fullName: string;
   email: string;
   content: string;

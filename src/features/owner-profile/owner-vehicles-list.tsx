@@ -1,191 +1,400 @@
-import { useEffect, useState } from 'react';
-import { type VehicleDto } from '../../types/VehicleDto';
+"use client"
+
+import React, { useEffect, useState } from "react"
 import {
-  getAllVehicles,
-  createVehicle,
-  updateVehicle,
-  deleteVehicle
-} from '@/services/vehicleService';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Popover } from '@/components/ui/popover';
-import { Loader2, Plus, Pencil, Trash2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+  useReactTable,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  type ColumnDef,
+  type SortingState,
+  type ColumnFiltersState,
+  type VisibilityState,
+  flexRender,
+} from "@tanstack/react-table"
+
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuItem, DropdownMenuLabel } from "@/components/ui/dropdown-menu"
+import { Checkbox } from "@/components/ui/checkbox"
+import { ArrowUpDown, ChevronDown, MoreHorizontal, Pencil, Trash2, Plus, Loader2 } from "lucide-react"
+import { toast } from "react-hot-toast"
+
+import type { VehicleDto } from "@/types/VehicleDto"
+import { getAllVehicles, createVehicle, updateVehicle, deleteVehicle } from "@/services/vehicleService"
 
 const initialForm: Partial<VehicleDto> = {
-  brand: '',
-  model: '',
+  brand: "",
+  model: "",
   availability: false,
-  owner: undefined
-};
+  owner: undefined,
+}
 
-const OwnerVehiclesList = () => {
-  const [vehicles, setVehicles] = useState<VehicleDto[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [showModal, setShowModal] = useState(false);
-  const [form, setForm] = useState<Partial<VehicleDto>>(initialForm);
-  const [editId, setEditId] = useState<number | null >(null);
-  const [deleteId, setDeleteId] = useState<number | null >(null);
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+export default function OwnerVehiclesList() {
+  const [vehicles, setVehicles] = useState<VehicleDto[]>([])
+  const [form, setForm] = useState<Partial<VehicleDto>>(initialForm)
+  const [editId, setEditId] = useState<number | null>(null)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [deleteId, setDeleteId] = useState<number | null>(null)
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const fetchVehicles = async () => {
-    setIsLoading(true);
-    setError(null);
+    setIsLoading(true)
     try {
-      const data = await getAllVehicles();
-      setVehicles(data);
+      const data = await getAllVehicles()
+      setVehicles(data)
     } catch (err) {
-      setError('Error fetching vehicles :'+ err);
+      toast.error("Error fetching vehicles")
+      console.log(err);
+      
+    } finally {
+      setIsLoading(false)
     }
-    setIsLoading(false);
-  };
+  }
 
   useEffect(() => {
-    fetchVehicles();
-  }, []);
+    fetchVehicles()
+  }, [])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+    const { name, value, type, checked } = e.target
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }))
+  }
 
-  const handleAdd = () => {
-    setForm(initialForm);
-    setEditId(null);
-    setShowModal(true);
-  };
+  const handleAvailabilityChange = (checked: boolean) => {
+    setForm((prev) => ({
+      ...prev,
+      availability: checked,
+    }))
+  }
 
-  const handleEdit = (vehicle: VehicleDto) => {
-    setForm(vehicle);
-    setEditId(vehicle.id);
-    setShowModal(true);
-  };
+  const openAddDialog = () => {
+    setForm(initialForm)
+    setEditId(null)
+    setIsDialogOpen(true)
+  }
 
-  const handleDelete = (id: number | null) => {
-    setDeleteId(id);
-    setShowDeleteConfirm(true);
-  };
+  const openEditDialog = (vehicle: VehicleDto) => {
+    setForm(vehicle)
+    setEditId(vehicle.id)
+    setIsDialogOpen(true)
+  }
 
-  const confirmDelete = async () => {
-    if (deleteId !== null) {
-      setIsLoading(true);
-      await deleteVehicle(deleteId);
-      setShowDeleteConfirm(false);
-      setDeleteId(null);
-      fetchVehicles();
-    }
-  };
+  const openDeleteDialog = (id: number | null) => {
+    setDeleteId(id)
+    setIsDeleteDialogOpen(true)
+  }
+
+  const closeDialogs = () => {
+    setIsDialogOpen(false)
+    setIsDeleteDialogOpen(false)
+    setForm(initialForm)
+    setEditId(null)
+    setDeleteId(null)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+    e.preventDefault()
+    setIsLoading(true)
     try {
       if (editId) {
-        await updateVehicle({ ...form, id: editId } as unknown as VehicleDto);
+        await updateVehicle({ ...form, id: editId } as VehicleDto)
+        toast.success("Vehicle updated")
       } else {
-        await createVehicle(form as VehicleDto);
+        await createVehicle(form as VehicleDto)
+        toast.success("Vehicle created")
       }
-      setShowModal(false);
-      fetchVehicles();
+      closeDialogs()
+      fetchVehicles()
     } catch (err) {
-      setError('Error saving vehicle :'+ err);
+      toast.error("Error saving vehicle")
+      console.log(err);
+      
+    } finally {
+      setIsLoading(false)
     }
-    setIsLoading(false);
-  };
+  }
+
+  const handleDelete = async () => {
+    if (deleteId === null) return
+    setIsLoading(true)
+    try {
+      await deleteVehicle(deleteId)
+      toast.success("Vehicle deleted")
+      closeDialogs()
+      fetchVehicles()
+    } catch (err) {
+      toast.error("Error deleting vehicle")
+      console.log(err);
+      
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  // Table columns
+  const columns: ColumnDef<VehicleDto>[] = [
+    {
+      id: "select",
+      header: ({ table }) => (
+        <Checkbox
+          checked={table.getIsAllPageRowsSelected()}
+          onCheckedChange={(val) => table.toggleAllPageRowsSelected(!!val)}
+          aria-label="Select all"
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(val) => row.toggleSelected(!!val)}
+          aria-label="Select row"
+        />
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      accessorKey: "brand",
+      header: ({ column }) => (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Brand
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      ),
+    },
+    {
+      accessorKey: "model",
+      header: "Model",
+    },
+    {
+      accessorKey: "availability",
+      header: "Available",
+      cell: ({ row }) => (row.getValue("availability") ? "Yes" : "No"),
+    },
+    {
+      accessorKey: "owner.firstName",
+      header: "Owner",
+      cell: ({ row }) => row.original.owner?.firstName ?? "-",
+    },
+    {
+      id: "actions",
+      enableHiding: false,
+      cell: ({ row }) => {
+        const vehicle = row.original
+        return (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-8 w-8 p-0">
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-white hover:cursor-pointer" align="end">
+              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuItem className="cursor-pointer" onClick={() => openEditDialog(vehicle)}>
+                <Pencil className="mr-2 h-4 w-4" /> Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="cursor-pointer" onClick={() => openDeleteDialog(vehicle.id)}>
+                <Trash2 className="mr-2 h-4 w-4" /> Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+    },
+  ]
+
+  // Table state
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [rowSelection, setRowSelection] = useState({})
+
+  const table = useReactTable({
+    data: vehicles,
+    columns,
+    state: {
+      sorting,
+      columnFilters,
+      columnVisibility,
+      rowSelection,
+    },
+    enableRowSelection: true,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onColumnVisibilityChange: setColumnVisibility,
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+  })
 
   return (
-    <div className="max-w-6xl mx-auto py-8">
-      <h2 className="text-3xl font-bold mb-6 flex items-center gap-2">
-        <span>Owner Vehicles List</span>
-        <Button variant="outline" size="icon" onClick={handleAdd}>
-          <Plus className="w-5 h-5" />
+    <div className="w-full p-6">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-3xl font-bold">Vehicles</h2>
+        <Button onClick={openAddDialog} className="flex items-center gap-2">
+          <Plus className="w-5 h-5" /> Add Vehicle
         </Button>
-      </h2>
-      {isLoading && (
-        <div className="flex items-center justify-center h-40">
-          <Loader2 className="animate-spin w-8 h-8 text-primary" />
-        </div>
-      )}
-      {error && <div className="text-red-500 mb-4">{error}</div>}
-      <AnimatePresence>
-        {vehicles.map((vehicle) => (
-          <motion.div
-            key={vehicle.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="border p-4 mb-4 rounded shadow flex justify-between items-center"
-          >
-            <div>
-              <h3 className="text-xl font-semibold">{vehicle.brand} {vehicle.model}</h3>
-              <p className="text-gray-600">id: {vehicle.id}</p>
-              <p className="text-gray-600">Availability: {vehicle.availability}</p>
-              <p className="text-gray-600">Owner: {vehicle.owner?.firstName}</p>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="ghost" size="icon" onClick={() => handleEdit(vehicle)}>
-                <Pencil className="w-5 h-5 text-blue-500" />
-              </Button>
-              <Button variant="ghost" size="icon" onClick={() => handleDelete(vehicle.id)}>
-                <Trash2 className="w-5 h-5 text-red-500" />
-              </Button>
-            </div>
-          </motion.div>
-        ))}
-      </AnimatePresence>
-      {/* Modal for Add/Edit Vehicle */}
-      <Popover open={showModal} onOpenChange={setShowModal}>
-        {showModal && (
-          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md"
-            >
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-2xl font-bold mb-2">{editId ? 'Edit Vehicle' : 'Add Vehicle'}</h3>
-                <Label htmlFor="brand">Brand</Label>
-                <Input name="brand" value={form.brand || ''} onChange={handleInputChange} required />
-                <Label htmlFor="model">Model</Label>
-                <Input name="model" value={form.model || ''} onChange={handleInputChange} required />
-                <Label htmlFor="availability">Availability</Label>
-                <Input name="availability" value={form.availability ?  'Available' : 'Occupied'} onChange={handleInputChange} required />
-                <div className="flex gap-2 justify-end pt-4">
-                  <Button type="button" variant="outline" onClick={() => setShowModal(false)}>Cancel</Button>
-                  <Button type="submit">{editId ? 'Update' : 'Add'}</Button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </Popover>
-      {/* Delete Confirmation Modal */}
-      <Popover open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
-        {showDeleteConfirm && (
-          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="bg-white rounded-lg shadow-lg p-8 w-full max-w-sm"
-            >
-              <h3 className="text-xl font-bold mb-4">Delete Vehicle?</h3>
-              <p className="mb-6">Are you sure you want to delete this vehicle?</p>
-              <div className="flex gap-2 justify-end">
-                <Button variant="outline" onClick={() => setShowDeleteConfirm(false)}>Cancel</Button>
-                <Button variant="destructive" onClick={confirmDelete}>Delete</Button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </Popover>
-    </div>
-  );
-};
+      </div>
 
-export default OwnerVehiclesList;
+      {/* Filter + Column toggle */}
+      <div className="flex items-center py-4">
+        <Input
+          placeholder="Filter brand..."
+          value={(table.getColumn("brand")?.getFilterValue() as string) ?? ""}
+          onChange={(event) =>
+            table.getColumn("brand")?.setFilterValue(event.target.value)
+          }
+          className="max-w-sm"
+        />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" className="ml-auto">
+              Columns <ChevronDown className="ml-2 h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="bg-white cursor-pointer" align="end">
+            {table
+              .getAllColumns()
+              .filter((col) => col.getCanHide())
+              .map((col) => (
+                <DropdownMenuCheckboxItem
+                  key={col.id}
+                  className="cursor-pointer"
+                  checked={col.getIsVisible()}
+                  onCheckedChange={(val) => col.toggleVisibility(!!val)}
+                >
+                  {col.id}
+                </DropdownMenuCheckboxItem>
+              ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {/* Data table */}
+      <div className="rounded-md border">
+        <Table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead key={header.id}>
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(header.column.columnDef.header, header.getContext())}
+                  </TableHead>
+                ))}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="text-center h-24">
+                  No vehicles found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-end space-x-2 py-4">
+        <div className="text-sm text-muted-foreground flex-1">
+          {table.getFilteredSelectedRowModel().rows.length} of{" "}
+          {table.getFilteredRowModel().rows.length} row(s) selected.
+        </div>
+        <Button variant="outline" size="sm" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+          Previous
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+          Next
+        </Button>
+      </div>
+
+      {/* Dialogs (Add/Edit/Delete same as before) */}
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent className="bg-white">
+          <DialogHeader>
+            <DialogTitle>{editId ? "Edit Vehicle" : "Add Vehicle"}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <Input
+                name="brand"
+                placeholder="Brand"
+                value={form.brand || ""}
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+            <div>
+              <Input
+                name="model"
+                placeholder="Model"
+                value={form.model || ""}
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+            <div className="flex items-center space-x-2">
+              <Checkbox
+                id="availability"
+                checked={form.availability || false}
+                onCheckedChange={handleAvailabilityChange}
+              />
+              <label htmlFor="availability">Available</label>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={closeDialogs} disabled={isLoading}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={isLoading}>
+                {isLoading ? <Loader2 className="animate-spin w-5 h-5 mr-2" /> : editId ? "Update" : "Add"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <DialogContent className="bg-white">
+          <DialogHeader>
+            <DialogTitle>Confirm Delete</DialogTitle>
+          </DialogHeader>
+          <p className="mb-4">Are you sure you want to delete this vehicle?</p>
+          <DialogFooter>
+            <Button variant="outline" onClick={closeDialogs}>
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleDelete}>
+              {isLoading ? <Loader2 className="animate-spin w-5 h-5 mr-2" /> : "Delete"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}

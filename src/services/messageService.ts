@@ -3,16 +3,64 @@ import type { MessageDto } from '../types/MessageDto';
 
 const API_URL = '/api/messages';
 
-export const getAllMessages = () => axios.get(`${API_URL}`);
-export const getAllMessagesPaged = (page = 0, size = 10) => axios.get(`${API_URL}/paged?page=${page}&size=${size}`);
-export const getMessageById = (id: number) => axios.get(`${API_URL}/${id}`);
-export const createMessage = (message: MessageDto) => axios.post(`${API_URL}`, message);
-export const updateMessage = (message: MessageDto) => axios.put(`${API_URL}`, message);
-export const deleteMessage = (id: number) => axios.delete(`${API_URL}/${id}`);
+export const getAllMessages = async (): Promise<MessageDto[]> => {
+  const response = await axios.get<MessageDto[]>(API_URL);
+  return response.data;
+};
 
-export const exportMessagesPdf = (messageDtos: MessageDto[], fields: string[]) =>
-  axios.post(`${API_URL}/export/pdf?fields=${fields.join(',')}`, messageDtos, { responseType: 'blob' });
-export const exportMessagesExcel = (messageDtos: MessageDto[], fields: string[]) =>
-  axios.post(`${API_URL}/export/excel?fields=${fields.join(',')}`, messageDtos, { responseType: 'blob' });
-export const exportMessagesCsv = (messageDtos: MessageDto[], fields: string[]) =>
-  axios.post(`${API_URL}/export/csv?fields=${fields.join(',')}`, messageDtos, { responseType: 'blob' });
+export const getAllMessagesPaged = async (
+  page = 0,
+  size = 10
+): Promise<{ content: MessageDto[]; totalElements: number; totalPages: number }> => {
+  const response = await axios.get(`${API_URL}/paged?page=${page}&size=${size}`);
+  return response.data;
+};
+
+export const getMessageById = async (id: number): Promise<MessageDto> => {
+  const response = await axios.get<MessageDto>(`${API_URL}/${id}`);
+  return response.data;
+};
+
+export const createMessage = async (message: MessageDto): Promise<MessageDto> => {
+  const response = await axios.post<MessageDto>(API_URL, message);
+  return response.data;
+};
+
+export const updateMessage = async (message: MessageDto): Promise<MessageDto> => {
+  const response = await axios.put<MessageDto>(API_URL, message);
+  return response.data;
+};
+
+export const deleteMessage = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/${id}`);
+};
+
+export const exportMessagesPdf = async (
+  messageDtos: MessageDto[],
+  fields: string[]
+): Promise<Blob> => {
+  const response = await axios.post(`${API_URL}/export/pdf?fields=${fields.join(',')}`, messageDtos, {
+    responseType: 'blob',
+  });
+  return response.data;
+};
+
+export const exportMessagesExcel = async (
+  messageDtos: MessageDto[],
+  fields: string[]
+): Promise<Blob> => {
+  const response = await axios.post(`${API_URL}/export/excel?fields=${fields.join(',')}`, messageDtos, {
+    responseType: 'blob',
+  });
+  return response.data;
+};
+
+export const exportMessagesCsv = async (
+  messageDtos: MessageDto[],
+  fields: string[]
+): Promise<Blob> => {
+  const response = await axios.post(`${API_URL}/export/csv?fields=${fields.join(',')}`, messageDtos, {
+    responseType: 'blob',
+  });
+  return response.data;
+};

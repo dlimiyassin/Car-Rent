@@ -1,7 +1,7 @@
 import type { Role } from './Role'
 
 export interface UserDto {
-  id?: string;
+  id: number | null;
   firstName: string;
   lastName: string;
   email: string;

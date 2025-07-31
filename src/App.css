@@ -1,3 +1,5 @@
 /* App styles will be handled by Tailwind CSS */
 
-  
+button:hover {
+    cursor: pointer;
+}

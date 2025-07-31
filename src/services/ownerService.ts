@@ -3,15 +3,47 @@ import type { OwnerDto } from '../types/OwnerDto';
 
 const API_URL = '/api/owners';
 
-export const getAllOwners = () => axios.get(`${API_URL}`);
-export const getOwnerById = (id: number) => axios.get(`${API_URL}/${id}`);
-export const createOwner = (owner: OwnerDto) => axios.post(`${API_URL}`, owner);
-export const updateOwner = (owner: OwnerDto) => axios.put(`${API_URL}`, owner);
-export const deleteOwner = (id: number) => axios.delete(`${API_URL}/${id}`);
+export const getAllOwners = async (): Promise<OwnerDto[]> => {
+  const response = await axios.get<OwnerDto[]>(API_URL);
+  return response.data;
+};
 
-export const exportOwnersPdf = (ownerDtos: OwnerDto[], fields: string[]) =>
-  axios.post(`${API_URL}/export/pdf?fields=${fields.join(',')}`, ownerDtos, { responseType: 'blob' });
-export const exportOwnersExcel = (ownerDtos: OwnerDto[], fields: string[]) =>
-  axios.post(`${API_URL}/export/excel?fields=${fields.join(',')}`, ownerDtos, { responseType: 'blob' });
-export const exportOwnersCsv = (ownerDtos: OwnerDto[], fields: string[]) =>
-  axios.post(`${API_URL}/export/csv?fields=${fields.join(',')}`, ownerDtos, { responseType: 'blob' });
+export const getOwnerById = async (id: number): Promise<OwnerDto> => {
+  const response = await axios.get<OwnerDto>(`${API_URL}/${id}`);
+  return response.data;
+};
+
+export const createOwner = async (owner: OwnerDto): Promise<OwnerDto> => {
+  const response = await axios.post<OwnerDto>(API_URL, owner);
+  return response.data;
+};
+
+export const updateOwner = async (owner: OwnerDto): Promise<OwnerDto> => {
+  const response = await axios.put<OwnerDto>(API_URL, owner);
+  return response.data;
+};
+
+export const deleteOwner = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/${id}`);
+};
+
+export const exportOwnersPdf = async (ownerDtos: OwnerDto[], fields: string[]): Promise<Blob> => {
+  const response = await axios.post(`${API_URL}/export/pdf?fields=${fields.join(',')}`, ownerDtos, {
+    responseType: 'blob',
+  });
+  return response.data;
+};
+
+export const exportOwnersExcel = async (ownerDtos: OwnerDto[], fields: string[]): Promise<Blob> => {
+  const response = await axios.post(`${API_URL}/export/excel?fields=${fields.join(',')}`, ownerDtos, {
+    responseType: 'blob',
+  });
+  return response.data;
+};
+
+export const exportOwnersCsv = async (ownerDtos: OwnerDto[], fields: string[]): Promise<Blob> => {
+  const response = await axios.post(`${API_URL}/export/csv?fields=${fields.join(',')}`, ownerDtos, {
+    responseType: 'blob',
+  });
+  return response.data;
+};

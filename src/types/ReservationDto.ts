@@ -4,7 +4,7 @@ import type { UserDto } from "./UserDto";
 import type { VehicleDto } from "./VehicleDto";
 
 export interface ReservationDto {
-  id?: string;
+  id: number | null;
   startDate: string;
   startTime: string;
   endDate: string;
