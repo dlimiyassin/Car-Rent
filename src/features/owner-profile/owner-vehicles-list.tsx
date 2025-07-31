@@ -18,19 +18,21 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuItem, DropdownMenuLabel } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu"
 import { Checkbox } from "@/components/ui/checkbox"
-import { ArrowUpDown, ChevronDown, MoreHorizontal, Pencil, Trash2, Plus, Loader2 } from "lucide-react"
+import { ArrowUpDown, ChevronDown, Pencil, Trash2, Plus, Loader2 } from "lucide-react"
 import { toast } from "react-hot-toast"
 
 import type { VehicleDto } from "@/types/VehicleDto"
-import { getAllVehicles, createVehicle, updateVehicle, deleteVehicle } from "@/services/vehicleService"
+import { getAllVehicles, createVehicle, updateVehicle, deleteVehicle, deleteMultipleVehicles } from "@/services/vehicleService"
 
 const initialForm: Partial<VehicleDto> = {
   brand: "",
   model: "",
+  type: "",
+  passengers: 0,
   availability: false,
-  owner: undefined,
+  owner: null,
 }
 
 export default function OwnerVehiclesList() {
@@ -50,7 +52,6 @@ export default function OwnerVehiclesList() {
     } catch (err) {
       toast.error("Error fetching vehicles")
       console.log(err);
-      
     } finally {
       setIsLoading(false)
     }
@@ -64,7 +65,7 @@ export default function OwnerVehiclesList() {
     const { name, value, type, checked } = e.target
     setForm((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: type === "checkbox" ? checked : type === "number" ? Number(value) : value,
     }))
   }
 
@@ -106,17 +107,16 @@ export default function OwnerVehiclesList() {
     try {
       if (editId) {
         await updateVehicle({ ...form, id: editId } as VehicleDto)
-        toast.success("Vehicle updated")
+        toast.success("Vehicle updated successfully")
       } else {
         await createVehicle(form as VehicleDto)
-        toast.success("Vehicle created")
+        toast.success("Vehicle created successfully")
       }
       closeDialogs()
       fetchVehicles()
     } catch (err) {
       toast.error("Error saving vehicle")
       console.log(err);
-      
     } finally {
       setIsLoading(false)
     }
@@ -127,13 +127,30 @@ export default function OwnerVehiclesList() {
     setIsLoading(true)
     try {
       await deleteVehicle(deleteId)
-      toast.success("Vehicle deleted")
+      toast.success("Vehicle deleted successfully")
       closeDialogs()
       fetchVehicles()
     } catch (err) {
       toast.error("Error deleting vehicle")
       console.log(err);
-      
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleDeleteMultiple = async () => {
+    const selectedIds = table.getSelectedRowModel().rows.map(row => row.original.id)
+    if (selectedIds.length === 0) return
+    
+    setIsLoading(true)
+    try {
+      await deleteMultipleVehicles(selectedIds)
+      toast.success(`${selectedIds.length} vehicles deleted successfully`)
+      setRowSelection({})
+      fetchVehicles()
+    } catch (err) {
+      toast.error("Error deleting vehicles")
+      console.log(err)
     } finally {
       setIsLoading(false)
     }
@@ -177,37 +194,46 @@ export default function OwnerVehiclesList() {
       header: "Model",
     },
     {
+      accessorKey: "type",
+      header: "Type",
+    },
+    {
+      accessorKey: "passengers",
+      header: "Passengers",
+    },
+    {
+      accessorKey: "reservations",
+      header: "Reservations",
+      cell: ({ row }) => row.original.reservations?.length || 0,
+    },
+    {
       accessorKey: "availability",
       header: "Available",
       cell: ({ row }) => (row.getValue("availability") ? "Yes" : "No"),
     },
     {
-      accessorKey: "owner.firstName",
+      accessorKey: "owner",
       header: "Owner",
-      cell: ({ row }) => row.original.owner?.firstName ?? "-",
+      cell: ({ row }) => 
+        row.original.owner 
+          ? `${row.original.owner.firstName} ${row.original.owner.lastName}` 
+          : "-",
     },
     {
       id: "actions",
+      accessorKey: "actions",
       enableHiding: false,
       cell: ({ row }) => {
         const vehicle = row.original
         return (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-8 w-8 p-0">
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-white hover:cursor-pointer" align="end">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem className="cursor-pointer" onClick={() => openEditDialog(vehicle)}>
-                <Pencil className="mr-2 h-4 w-4" /> Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer" onClick={() => openDeleteDialog(vehicle.id)}>
-                <Trash2 className="mr-2 h-4 w-4" /> Delete
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <div className="flex items-center gap-2">
+              <button className="cursor-pointer" onClick={() => openEditDialog(vehicle)}>
+                <Pencil className="mr-2 h-4 w-4" />
+              </button>
+              <button className="cursor-pointer" onClick={() => openDeleteDialog(vehicle.id)}>
+                <Trash2 className="mr-2 h-4 w-4" />
+              </button>
+          </div>
         )
       },
     },
@@ -241,11 +267,30 @@ export default function OwnerVehiclesList() {
 
   return (
     <div className="w-full p-6">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-3xl font-bold">Vehicles</h2>
-        <Button onClick={openAddDialog} className="flex items-center gap-2">
-          <Plus className="w-5 h-5" /> Add Vehicle
-        </Button>
+      {/* Sticky header with title and buttons */}
+      <div className="sticky top-0 z-10">
+        <div className="flex justify-between items-center">
+          <h2 className="text-3xl font-bold">Vehicles</h2>
+          <div className="flex gap-2">
+            {table.getSelectedRowModel().rows.length > 0 && (
+              <Button 
+                variant="destructive" 
+                onClick={handleDeleteMultiple}
+                className="flex items-center gap-2"
+                disabled={isLoading}
+              >
+                <Trash2 className="w-5 h-5" /> Delete Selected
+              </Button>
+            )}
+            <Button 
+              onClick={openAddDialog} 
+              className="flex items-center border gap-2"
+              disabled={isLoading}
+            >
+              <Plus className="w-5 h-5" /> Add Vehicle
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Filter + Column toggle */}
@@ -334,7 +379,7 @@ export default function OwnerVehiclesList() {
         </Button>
       </div>
 
-      {/* Dialogs (Add/Edit/Delete same as before) */}
+      {/* Add/Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="bg-white">
           <DialogHeader>
@@ -359,6 +404,26 @@ export default function OwnerVehiclesList() {
                 required
               />
             </div>
+            <div>
+              <Input
+                name="type"
+                placeholder="Type"
+                value={form.type || ""}
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+            <div>
+              <Input
+                name="passengers"
+                type="number"
+                placeholder="Passengers"
+                value={form.passengers || 0}
+                onChange={handleInputChange}
+                required
+                min="1"
+              />
+            </div>
             <div className="flex items-center space-x-2">
               <Checkbox
                 id="availability"
@@ -379,6 +444,7 @@ export default function OwnerVehiclesList() {
         </DialogContent>
       </Dialog>
 
+      {/* Delete Dialog */}
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <DialogContent className="bg-white">
           <DialogHeader>

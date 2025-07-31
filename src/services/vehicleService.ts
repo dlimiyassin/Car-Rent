@@ -24,6 +24,17 @@ export const deleteVehicle = async (id: number | null) => {
   return response.data;
 };
 
+export const deleteMultipleVehicles = async (ids: (number | null)[]) => {
+  try {
+    const results = await Promise.all(
+      ids.map(id => deleteVehicle(id))
+    );
+    return results;
+  } catch (error) {
+    console.error('Error deleting multiple vehicles:', error);
+    throw error;
+  }
+};
 
 
 
