@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { authService } from '../../services/authService';
-import type { UserDto } from '../../types/entities';
+import type { UserDto } from '../../types/UserDto';
 
 interface AuthContextType {
   user: UserDto | null;

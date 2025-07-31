@@ -1,5 +1,5 @@
 import axios from './axios';
-import type { ReservationDto } from '../types/entities';
+import type { ReservationDto } from '../types/ReservationDto';
 
 const API_URL = '/api/reservations';
 

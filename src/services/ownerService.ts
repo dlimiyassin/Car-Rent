@@ -1,5 +1,5 @@
 import axios from './axios';
-import { type OwnerDto } from '../types/entities';
+import type { OwnerDto } from '../types/OwnerDto';
 
 const API_URL = '/api/owners';
 

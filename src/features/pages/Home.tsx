@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {  Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover"
 import { AnimatedTitle } from "../../components/AnimatedTitle";
-import type { VehicleDto } from '@/types/entities';
+import type { VehicleDto } from '@/types/VehicleDto';
 
 
 const images = [pic1, pic2, pic3];
