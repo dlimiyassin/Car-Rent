@@ -1,7 +1,7 @@
 import axios from './axios';
 import type { OwnerDto } from '../types/OwnerDto';
 
-const API_URL = '/api/owners';
+const API_URL = 'http://localhost:8085/api/owners';
 
 export const getAllOwners = async (): Promise<OwnerDto[]> => {
   const response = await axios.get<OwnerDto[]>(API_URL);

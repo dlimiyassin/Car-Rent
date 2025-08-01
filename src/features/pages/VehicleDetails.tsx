@@ -9,7 +9,7 @@ import { useInView, motion } from 'framer-motion';
 import pic from '../../assets/pictures/cars/cars.jpg';
 const cars: VehicleDto[] = [
   {
-    id: '1',
+    id: 1,
     brand: 'Mercedes',
     model: '2024',
     type: 'Sport',
@@ -20,7 +20,7 @@ const cars: VehicleDto[] = [
     passengers: 5,
   },
   {
-    id: '2',
+    id: 2,
     brand: 'Cadillac',
     model: 'Escalade 2024',
     type: 'Luxury SUV',
@@ -31,7 +31,7 @@ const cars: VehicleDto[] = [
     passengers: 7,
   },
   {
-    id: '3',
+    id: 3,
     brand: 'BMW',
     model: 'M5 2024',
     type: 'Sport Sedan',
@@ -45,7 +45,7 @@ const cars: VehicleDto[] = [
 
 const VehicleDetails = () => {
   const { id } = useParams<{ id: string }>();
-  const vehicle = cars.find((c) => c.id === id);
+  const vehicle = cars.find((c) => c.id === Number(id));
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
   const heroRef = useRef(null);
