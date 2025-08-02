@@ -84,11 +84,11 @@ export default function OwnerVehiclesList() {
     }))
   }
 
-  const openAddDialog = () => {
-    setForm(initialForm)
-    setEditId(null)
-    setIsDialogOpen(true)
-  }
+  // const openAddDialog = () => {
+  //   setForm(initialForm)
+  //   setEditId(null)
+  //   setIsDialogOpen(true)
+  // }
 
   const openEditDialog = (vehicle: VehicleDto) => {
     setForm(vehicle)
@@ -336,9 +336,9 @@ export default function OwnerVehiclesList() {
       ))}
   </DropdownMenuContent>
 </DropdownMenu>
-
+             
             <Button 
-              onClick={openAddDialog} 
+              onClick={() => navigate('/owner/vehicles/create')}
               className="flex items-center bg-red-600 text-white hover:text-red-600 hover:bg-white gap-2"
               disabled={isLoading}
             >

@@ -16,6 +16,7 @@ import OwnerClientList from './features/owner-profile/owner-client-list';
 import OwnerSupport from './features/owner-profile/owner-support';
 import ScrollToTop from './components/ScrollToTop';
 import OwnerVehicleDetails from './features/owner-profile/owner-vehicle-details';
+import OwnerCreateVehicle from './features/owner-profile/owner-create-vehicle';
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
             <Route path='/owner/dashboard' element={<OwnerDashboard />}/>
             <Route path="/owner/reservations" element={<OwnerReservationsList />} />
             <Route path="/owner/vehicles" element={<OwnerVehiclesList />} />
+            <Route path="/Owner/vehicles/create" element={<OwnerCreateVehicle />} />
             <Route path="/Owner/vehicles/:id" element={<OwnerVehicleDetails />} />
             <Route path="/owner/clients" element={<OwnerClientList />} />
             <Route path="/owner/support" element={<OwnerSupport />} />

@@ -8,7 +8,7 @@ export interface VehicleDto {
   type: string;
   owner: OwnerDto | null;
   reservations?: ReservationDto[];
-  images: string[];
+  imagesPaths: string[];
   passengers: number;
   availability: boolean;
 }
