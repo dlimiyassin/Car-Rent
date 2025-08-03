@@ -194,7 +194,7 @@ export default function OwnerVehiclesList() {
       ),
 
       cell: ({ row }) => (
-        <div onClick={(e) => e.stopPropagation()}> {/* 👈 Add this wrapper */}
+        <div onClick={(e) => e.stopPropagation()}>
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(val) => row.toggleSelected(!!val)}
@@ -216,6 +216,11 @@ export default function OwnerVehiclesList() {
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       ),
+      cell: ({ row }) => (
+        <div className="pl-4">
+          {row.getValue("brand") || "-"}
+        </div>
+      ),
     },
     {
       accessorKey: "model",
@@ -227,6 +232,11 @@ export default function OwnerVehiclesList() {
           Model
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
+      ),
+      cell: ({ row }) => (
+        <div className="pl-4">
+          {row.getValue("model") || "-"}
+        </div>
       ),
     },
     {
@@ -240,6 +250,10 @@ export default function OwnerVehiclesList() {
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       ),
+      cell: ({ row }) => (
+        <div className="pl-4">
+          {row.getValue("type") || "-"} 
+        </div>)
     },
     {
       accessorKey: "passengers",
@@ -252,7 +266,10 @@ export default function OwnerVehiclesList() {
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       ),
-      cell: ({ row }) => row.getValue("passengers") || 0,
+      cell: ({ row }) => (
+      <div className="pl-4">
+          {row.getValue("passengers") || 0}
+      </div>),
     },
     {
       accessorKey: "reservations",
@@ -265,7 +282,11 @@ export default function OwnerVehiclesList() {
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       ),
-      cell: ({ row }) => row.original.reservations?.length || 0,
+      cell: ({ row }) => (
+        <div className="pl-4">
+          {row.original.reservations?.length || 0}
+        </div>
+      ),
     },
     {
       accessorKey: "availability",
@@ -278,7 +299,11 @@ export default function OwnerVehiclesList() {
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       ),
-      cell: ({ row }) => (row.getValue("availability") ? "Yes" : "No"),
+      cell: ({ row }) => (
+        <div className="pl-4">
+          {row.getValue("availability") ? "Yes" : "No"}
+        </div>
+      ),
     },
     {
       accessorKey: "owner",
@@ -471,7 +496,7 @@ export default function OwnerVehiclesList() {
                       key={row.id} 
                       data-state={row.getIsSelected() && "selected"}>
                       {row.getVisibleCells().map((cell) => (
-                        <TableCell key={cell.id}>
+                        <TableCell>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </TableCell>
                       ))}
