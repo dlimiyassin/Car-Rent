@@ -10,13 +10,13 @@ import Login from './features/auth/Login';
 import OwnerDashboard from './features/owner-profile/OwnerDashboard';
 import Layout from './layouts/Layout';
 import About from './features/pages/about';
-import OwnerVehiclesList from './features/owner-profile/owner-vehicles-list';
 import OwnerReservationsList from './features/owner-profile/owner-reservations';
 import OwnerClientList from './features/owner-profile/owner-client-list';
 import OwnerSupport from './features/owner-profile/owner-support';
 import ScrollToTop from './components/ScrollToTop';
-import OwnerVehicleDetails from './features/owner-profile/owner-vehicle-details';
-import OwnerCreateVehicle from './features/owner-profile/owner-create-vehicle';
+import OwnerCreateVehicle from './features/owner-profile/vehicles/owner-create-vehicle';
+import OwnerVehicleDetails from './features/owner-profile/vehicles/owner-vehicle-details';
+import OwnerVehiclesList from './features/owner-profile/vehicles/owner-vehicles-list';
 
 function App() {
   return (

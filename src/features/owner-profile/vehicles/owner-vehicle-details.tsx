@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams, useNavigate } from 'react-router-dom';
-import { MoveLeft } from 'lucide-react';
+import { Loader2, MoveLeft } from 'lucide-react';
 import React, { useEffect, useState, useCallback } from 'react';
 
 import { getVehicleById, updateVehicleWithImages } from '@/services/vehicleService';
@@ -152,9 +152,9 @@ const OwnerVehicleDetails: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="max-w-2xl mx-auto py-16 text-center">
-        <h2 className="text-2xl font-bold mb-4">Loading Vehicle Data...</h2>
-      </div>
+          <div className="flex justify-center items-center h-64">
+            <Loader2 className="h-12 w-12 animate-spin text-red-600" />
+          </div>
     );
   }
 
@@ -236,14 +236,14 @@ const OwnerVehicleDetails: React.FC = () => {
             <Label>Owner</Label>
             <Select 
               value={vehicle.owner?.id?.toString() ?? ''} 
-              onValueChange={(val) => handleOwnerChange(Number(val))}
+              onValueChange={(val) => handleOwnerChange(Number(val))}              
             >
               <SelectTrigger>
                 <SelectValue placeholder="Select owner..." />
               </SelectTrigger>
               <SelectContent>
                 {owners.map((o) => (
-                  <SelectItem key={o.id} value={String(o.id)}>
+                  <SelectItem className="bg-white" key={o.id} value={String(o.id)}>
                     {o.firstName} {o.lastName}
                   </SelectItem>
                 ))}

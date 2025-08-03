@@ -138,7 +138,7 @@ const OwnerCreateVehicle: React.FC = () => {
               </SelectTrigger>
               <SelectContent>
                 {owners.map((o) => (
-                  <SelectItem key={o.id} value={String(o.id)}>
+                  <SelectItem className="bg-white" key={o.id} value={String(o.id)}>
                     {o.firstName} {o.lastName}
                   </SelectItem>
                 ))}
