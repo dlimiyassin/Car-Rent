@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { toast } from "react-hot-toast"
 
 const OwnerCreateVehicle: React.FC = () => {
   const navigate = useNavigate();
@@ -74,6 +75,7 @@ const OwnerCreateVehicle: React.FC = () => {
         
       await saveVehicleWithImages(vehicle, newImages);
       navigate(-1);
+      toast.success("Vehicle created successfully")
     } catch (err) {
       console.error('Creation failed', err);
     } finally {

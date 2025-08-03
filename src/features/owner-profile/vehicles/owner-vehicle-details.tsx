@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { toast } from 'sonner';
+import { toast } from "react-hot-toast"
 
 const MAX_IMAGE_SIZE_MB = 5;
 const MAX_IMAGES = 10;

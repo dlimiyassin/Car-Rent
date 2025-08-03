@@ -18,9 +18,9 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from "@/components/ui/dropdown-menu"
 import { Checkbox } from "@/components/ui/checkbox"
-import { ArrowUpDown, ChevronDown, Pencil, Trash2, Plus, Loader2, Eye, MoreHorizontal } from "lucide-react"
+import { ArrowUpDown, ChevronDown, Pencil, Trash2, Plus, Loader2 } from "lucide-react"
 import { toast } from "react-hot-toast"
 
 
@@ -61,7 +61,6 @@ export default function OwnerVehiclesList() {
     try {
       const data = await getAllVehicles()
       setVehicles(data)
-      toast.success("Vehicles loaded successfully")
     } catch (err) {
       toast.error("Error fetching vehicles")
       console.error(err)
@@ -193,12 +192,15 @@ export default function OwnerVehiclesList() {
           aria-label="Select all"
         />
       ),
+
       cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(val) => row.toggleSelected(!!val)}
-          aria-label="Select row"
-        />
+        <div onClick={(e) => e.stopPropagation()}> {/* 👈 Add this wrapper */}
+          <Checkbox
+            checked={row.getIsSelected()}
+            onCheckedChange={(val) => row.toggleSelected(!!val)}
+            aria-label="Select row"
+          />
+        </div>
       ),
       enableSorting: false,
       enableHiding: false,
@@ -299,41 +301,34 @@ export default function OwnerVehiclesList() {
       accessorKey: "actions",
       enableHiding: false,
       cell: ({ row }) => {
-        const vehicle = row.original
+    const vehicle = row.original;
 
-        return (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-8 w-8 p-0">
-                <span className="sr-only">Open menu</span>
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-white" align="end">
-              <DropdownMenuItem 
-                onClick={() => navigateToVehicle(vehicle.id)}
-                className="cursor-pointer"
-              >
-                <Eye className="mr-2 h-4 w-4" />
-                View
-              </DropdownMenuItem>
-              <DropdownMenuItem 
-                onClick={() => openEditDialog(vehicle)}
-                className="cursor-pointer"
-              >
-                <Pencil className="mr-2 h-4 w-4" />
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem 
-                onClick={() => openDeleteDialog(vehicle.id)}
-                className="cursor-pointer text-red-600"
-              >
-                <Trash2 className="mr-2 h-4 w-4" />
-                Delete
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )
+    return (
+      <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={(e) => {
+            e.stopPropagation();
+            openEditDialog(vehicle);
+          }}
+          className="h-8 w-8 p-0"
+        >
+          <Pencil className="mr-2 h-4 w-4" />
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={(e) => {
+            e.stopPropagation();
+            openDeleteDialog(vehicle.id);
+          }}
+          className="h-8 w-8 p-0"
+        >
+          <Trash2 className="h-4 w-4 text-red-600" />
+        </Button>
+      </div>
+    );
       },
     },
   ]
@@ -365,9 +360,9 @@ export default function OwnerVehiclesList() {
   })
 
   return (
-    <div className="w-full h-full bg-[#FFFCFB]">
+    <div className="w-full h-full">
       {/* Sticky header with title and buttons */}
-      <div className="sticky top-16 mx-2 p-4 z-10 bg-[#FFFCFB]">
+      <div className="sticky top-16 mx-2 p-4 z-10">
         <div className="flex flex-col md:flex-row justify-start items-start md:justify-between">
           {/* Left: Title */}
           <div className="text-3xl text-red-600 font-bold">Vehicles</div>
@@ -442,7 +437,7 @@ export default function OwnerVehiclesList() {
         </div>
       </div>
                 
-      <div className="px-6 pb-6 pt-0 bg-[#FFFCFB]">
+      <div className="px-6 pb-6 pt-0">
         {/* Loading spinner */}
         {isFetching && (
           <div className="flex justify-center items-center h-64">
@@ -452,8 +447,8 @@ export default function OwnerVehiclesList() {
 
         {/* Data table */}
         {!isFetching && (
-          <div className="rounded-md border border-gray-300">
-            <Table>
+          <div className="rounded-md">
+            <Table className="bg-white">
               <TableHeader>
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow className="border border-gray-300" key={headerGroup.id}>
@@ -470,7 +465,11 @@ export default function OwnerVehiclesList() {
               <TableBody>
                 {table.getRowModel().rows.length ? (
                   table.getRowModel().rows.map((row) => (
-                    <TableRow className="border border-gray-300" key={row.id} data-state={row.getIsSelected() && "selected"}>
+                    <TableRow 
+                      onClick={() => navigateToVehicle(row.original.id)}
+                      className="border border-gray-300 hover:cursor-pointer hover:bg-[#F5F5F5]" 
+                      key={row.id} 
+                      data-state={row.getIsSelected() && "selected"}>
                       {row.getVisibleCells().map((cell) => (
                         <TableCell key={cell.id}>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}

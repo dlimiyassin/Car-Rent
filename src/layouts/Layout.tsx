@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Facebook, Instagram } from 'lucide-react';
 import { Role } from '@/types/Role';
+import { Toaster } from 'react-hot-toast';
 
 
 const Layout = ({ children }: { children: ReactNode }) => {
@@ -49,7 +50,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="flex flex-col w-screen min-h-screen ">
       {/* Navbar/Header */}
-      <header className="sticky w-full bg-white p-3 z-50  top-0">
+      <header className="sticky w-full border-b border-gray-200 bg-[#F5F5F5] p-3 z-50  top-0">
         <div className="flex flex-row items-center justify-between w-full">
           {/* Logo */}
           <div
@@ -108,14 +109,15 @@ const Layout = ({ children }: { children: ReactNode }) => {
               {!user ? (
                 <Link
                   to="/login"
-                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/login' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  className={`border border-gray-200 mr-4 hover:cursor-pointer hover:bg-red-600 hover:text-white text-black px-3 py-1 rounded-xl transition-colors duration-200 ml-auto ${location.pathname === '/login' ? 'bg-red-600 text-white' : 'text-black'}`}
+                  onClick={() => setNavOpen(false)}
                 >
                   Sign In
                 </Link>
               ) : (
                 <button
                   onClick={handleLogout}
-                  className="hover:text-light-blue text-black px-3 py-1 rounded transition-colors duration-200 hover:border hover:border-light-blue ml-auto"
+                  className="border border-gray-200 mr-4 hover:cursor-pointer hover:bg-red-600 hover:text-white text-black px-3 py-1 rounded-xl transition-colors duration-200 ml-auto"
                   aria-label="Logout"
                   style={{ marginLeft: 'auto' }}
                 >
@@ -165,7 +167,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
               {!user ? (
                 <Link
                   to="/login"
-                  className={`hover:text-light-blue px-3 py-1 rounded transition-colors duration-200 ${location.pathname === '/login' ? 'text-red-600 font-bold' : 'text-black'}`}
+                  className={`border border-gray-200 mr-4 hover:cursor-pointer hover:bg-red-600 hover:text-white text-black px-3 py-1 rounded-xl transition-colors duration-200 ml-auto ${location.pathname === '/login' ? 'bg-red-600 text-white' : 'text-black'}`}
                   onClick={() => setNavOpen(false)}
                 >
                   Sign In
@@ -190,7 +192,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       {/* Sidebar: Only show if user is owner */}
       {isOwner && (
         <aside
-          className={`bg-white shadow-md flex flex-col transition-all duration-300 ${
+          className={`bg-[#F5F5F5] shadow-none  flex flex-col transition-all duration-300 ${
             collapsed ? 'w-14' : 'w-56'
           } h-[calc(100vh-64px)] sticky top-[64px]`}
           onMouseEnter={() => setCollapsed(false)}
@@ -247,7 +249,35 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </div>
         </aside>
       )}
-      <main className="flex flex-col w-full flex-1 min-h-0">{children}</main>
+      <main className="flex flex-col w-full flex-1 min-h-0 bg-[#F5F5F5]">
+        {children}
+         <Toaster 
+          position="top-center"
+          toastOptions={{
+            duration: 3000,
+            style: {
+              background: '#ffffff',
+              color: '#1f2937',
+              borderRadius: '8px',
+              padding: '12px 16px',
+            },
+            success: {
+              duration: 3000,
+              iconTheme: {
+                primary: '#4BB543', // green color for success icon
+                secondary: '#fff',
+              },
+            },
+            error: {
+              duration: 4000,
+              iconTheme: {
+                primary: '#ff3333', // red color for error icon
+                secondary: '#fff',
+              },
+            },
+          }}
+        />
+        </main>
       </div>
 
       {/* Footer */}
