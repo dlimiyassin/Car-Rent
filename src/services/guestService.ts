@@ -31,8 +31,20 @@ export const updateGuest = async (guest: GuestDto): Promise<GuestDto> => {
   return response.data;
 };
 
-export const deleteGuest = async (id: number): Promise<void> => {
+export const deleteGuest = async (id: number | null): Promise<void> => {
   await axios.delete(`${API_URL}/${id}`);
+};
+
+export const deleteMultipleGuests = async (ids: (number | null)[]) => {
+  try {
+    const results = await Promise.all(
+      ids.map(id => deleteGuest(id))
+    );
+    return results;
+  } catch (error) {
+    console.error('Error deleting multiple guests:', error);
+    throw error;
+  }
 };
 
 export const exportGuestsPdf = async (
@@ -64,3 +76,5 @@ export const exportGuestsCsv = async (
   });
   return response.data;
 };
+
+
